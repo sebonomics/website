@@ -1,10 +1,22 @@
 import { HomeCollections } from "@/components/home-collections"
 import { PageShell } from "@/components/page-shell"
 import { aboutItems } from "@/lib/home"
+import { siteUrl } from "@/lib/site"
 
 export default function Home() {
   return (
     <PageShell compact>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Sebastian Tan",
+            url: siteUrl,
+          }).replace(/</g, "\u003c"),
+        }}
+      />
       <h1 className="sr-only">Sebastian Tan</h1>
       <HomeCollections>
       <div className="about-copy space-y-4">
