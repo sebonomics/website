@@ -10,9 +10,9 @@ export function Photography() {
 
   const ordered = [
     "A-person-standing-on-rocks-above-the-sunlit-ocean.jpg",
-    "View-of-sunbeams-over-a-rocky-bay.webp",
     "Three-people-on-a-rocky-cliff-by-the-sea.jpg",
-    "Waves-below-a-sunlit-rock-arch.webp",
+    "A-person-standing-on-a-tiled-roof-at-night.webp",
+    "A-person-seated-on-a-rooftop-facing-a-lit-tower.webp",
   ]
   const photos = [
     ...ordered.filter(name => files.includes(name)),
@@ -26,16 +26,13 @@ export function Photography() {
       {photos.map(name => {
         const src = `/photography/${encodeURIComponent(name)}`
         const title = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
-        // Hide the film border on this scan while preserving the original file.
-        const hasFilmBorder = name === "A-person-standing-on-rocks-above-the-sunlit-ocean.jpg"
         return (
           <a key={name} href={src} className="relative block aspect-[4/3] overflow-hidden rounded-md">
             <Image
               src={src}
               alt={title}
-              style={name === "Waves-below-a-sunlit-rock-arch.webp" ? { objectPosition: "center 18%" } : undefined}
               fill
-              className={`object-cover motion-safe:transition-opacity hover:opacity-85 ${hasFilmBorder ? "scale-[1.11]" : ""}`}
+              className="object-cover motion-safe:transition-opacity hover:opacity-85"
             />
           </a>
         )
