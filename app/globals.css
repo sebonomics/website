@@ -542,7 +542,7 @@ a.collection-row:is(:focus-visible, :active),
 @media (min-width: 768px) {
   .wide-home > header > div, .wide-home > .page-content { max-width: 760px; padding-left: 32px; padding-right: 32px; }
   .wide-home .header-actions { margin-left: auto; }
-  .wide-home .about-copy, .wide-home .inline-collection-panel > div { max-width: 640px; }
+  .wide-home .about-copy, .wide-home .inline-collection-panel > div:not(:has(> .photo-grid)) { max-width: 640px; }
   .wide-home .section-box-nav.graphic-preview button { height: 64px; }
 }
 

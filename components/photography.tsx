@@ -22,7 +22,7 @@ export function Photography() {
   if (!photos.length) return <p className="text-muted">Photos coming soon.</p>
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:gap-3">
+    <div className="photo-grid grid grid-cols-2 gap-2 sm:gap-3">
       {photos.map(name => {
         const src = `/photography/${encodeURIComponent(name)}`
         const title = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
