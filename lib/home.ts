@@ -26,7 +26,7 @@ export type AboutItem = { html: string }
  */
 export const aboutItems: AboutItem[] = [
   {
-    html: `I'm a founder, engineer, and investor. I currently run an AI-Native L/S Equity Hedge Fund and also invest in early stage companies.`,
+    html: `I'm a founder, engineer, and investor. I currently run a <a class="notion-link" href="https://formenos.ai/" target="_blank" rel="noopener noreferrer">L/S equity hedge fund</a> and also invest in <a class="notion-link" href="https://rivendellfund.com/" target="_blank" rel="noopener noreferrer">early stage companies</a>.`,
   },
   {
     html: `In middle school, I loved building computers. I turned one of them into an Ethereum mine in my basement and almost blew up our house.`,
@@ -35,7 +35,7 @@ export const aboutItems: AboutItem[] = [
     html: `In high school, I built an employment algorithm for people with criminal records and competed internationally for the United States in economics.`,
   },
   {
-    html: `After high school, I took a gap year from Stanford to work at Palantir in New York. I originally grew up in Pittsburgh and I live in San Francisco today.`,
+    html: `After high school, I took a gap year from <a class="notion-link" href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford</a> to work at <a class="notion-link" href="https://www.palantir.com/" target="_blank" rel="noopener noreferrer">Palantir</a> in New York. I originally grew up in Pittsburgh and I live in San Francisco today.`,
   },
   {
     html: `I love the outdoors, house music, and spending time with amazing people I'm lucky to call friends.`,

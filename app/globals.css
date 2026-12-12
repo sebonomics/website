@@ -192,10 +192,11 @@ html.dark .name-accent {
   color: var(--link-text);
   font-weight: 400;
   text-decoration: none;
-  transition: opacity 0.15s ease;
-}
-.notion-link:hover {
-  opacity: 0.7;
+  padding: 2px 4px;
+  margin-inline: -4px;
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* dock hover: a soft glow and a hint of scale, not a big pop */
@@ -291,7 +292,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #315cf5; outline-offs
 .collection-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .24); backdrop-filter: blur(4px); animation: collection-in 160ms ease; }
 .collection-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 101; width: min(580px, calc(100vw - 32px)); max-height: min(80dvh, 760px); overflow-y: auto; overscroll-behavior: contain; padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 24px 80px rgb(0 0 0 / .15); animation: collection-in 160ms ease; }
 .collection-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--border); border-radius: 4px; font-size: 15px; line-height: 22px; }
-a.collection-row:hover { background: var(--hover); }
 .collection-label { font-size: 12px; font-weight: 500; color: var(--muted); }
 @keyframes collection-in { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 420px) { .compact-home .home-sections { grid-template-columns: 1fr 1fr; gap: 10px; } .collection-card { padding: 12px; gap: 8px; } .collection-icon { display: none; } .collection-dialog { padding: 22px; } }
@@ -385,8 +385,21 @@ a.collection-row:hover { background: var(--hover); }
 .dialog-body { padding: 22px 28px 28px; }
 .dialog-body .collection-label { font-size: 11px; font-weight: 400; margin-bottom: 4px; }
 .collection-row { padding: 10px 0; border: none; gap: 20px; }
-a.collection-row:hover { background: transparent; }
-a.collection-row:hover > span { opacity: .65; }
+/* Extend the highlight into the gutter without moving the text. */
+a.collection-row {
+  --gutter: clamp(8px, 2vw, 16px);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  border-radius: 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.collection-row, .notion-link { transition: background-color 150ms ease; }
+}
+@media (hover: hover) {
+  a.collection-row:hover, .notion-link:hover { background-color: var(--hover); }
+}
+a.collection-row:is(:focus-visible, :active),
+.notion-link:is(:focus-visible, :active) { background-color: var(--hover); }
 .collection-row > svg { width: 12px; height: 12px; opacity: .5; }
 .collection-row > span > span:last-child { margin-top: 1px; }
 .dialog-body article { font-size: 14px; line-height: 24px; }
