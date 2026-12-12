@@ -24,19 +24,15 @@ const activityColumns = Array.from({ length: 53 }, (_, column) =>
     duration: `${24 + (column * 7 + row * 3) % 13}s`,
   })),
 )
-const sectionColumns = [activityColumns.slice(0, 14), activityColumns.slice(14, 27), activityColumns.slice(27, 40), activityColumns.slice(40)]
 
 function ExternalRow({ title, detail, href, showArrow = false }: { title: string; detail?: string; href?: string; showArrow?: boolean }) {
   const content = <><span><span className="block text-foreground">{title}</span>{detail && <span className="mt-1 block text-sm text-muted">{detail}</span>}</span>{(href || showArrow) && <ArrowUpRight className="size-4 shrink-0 text-faint" />}</>
   return href ? <a href={href} target="_blank" rel="noopener noreferrer" className="collection-row">{content}</a> : <div className="collection-row">{content}</div>
 }
 
-export function HomeCollections({ children }: { children: ReactNode }) {
+export function HomeCollections({ children, photography }: { children: ReactNode; photography: ReactNode }) {
   const [active, setActive] = useState<number | null>(null)
   const { setTitle } = useSectionTitle()
-  useEffect(() => {
-    setTitle(active === null ? "Sebastian Tan" : ["Bio", "Reading", "Writing", "Projects"][active])
-  }, [active, setTitle])
   const collections = [
     { title: "Bio", description: "A little about me", content: null },
     { title: "Reading", description: `${reading.length} essays & ideas`, content: <>{reading.map(item => <ExternalRow key={item.title} title={item.title} detail={[item.author, item.kind].filter(Boolean).join(" · ")} href={item.href} />)}</> },
@@ -46,18 +42,24 @@ export function HomeCollections({ children }: { children: ReactNode }) {
       <ExternalRow title="Rivendell" detail="Early-stage venture fund" href="https://rivendellfund.com/" />
       <ExternalRow title="Tesseract" detail="Frontier hardware for AI inference" showArrow />
     </> },
+    { title: "Adventures", content: photography },
   ]
+  const title = active === null ? "Sebastian Tan" : collections[active].title
+  useEffect(() => {
+    setTitle(title)
+  }, [title, setTitle])
+
   return <div className="contribution-chart inline-collections" data-expanded={active !== null}>
     <div className="wave-navigation" role="img" aria-label="Animated decorative contribution activity">
-      {collections.map((item, index) => <div key={item.title} className="wave-group decorative-wave" style={{ flex: sectionColumns[index].length }}>
-        <span className="wave-bars" aria-hidden="true">{sectionColumns[index].flatMap((column, x) => column.map((cell, y) => <span key={`${x}-${y}`} style={{
+      <div className="wave-group decorative-wave flex-1">
+        <span className="wave-bars" aria-hidden="true">{activityColumns.flatMap((column, x) => column.map((cell, y) => <span key={`${x}-${y}`} style={{
           "--opacity": cell.initial,
           "--activity-next": cell.next,
           "--activity-later": cell.later,
           "--wave-delay": cell.delay,
           "--activity-duration": cell.duration,
         } as CSSProperties} />))}</span>
-      </div>)}
+      </div>
     </div>
     {collections.map((item, index) => <section key={item.title} id={`collection-panel-${index}`} hidden={active !== index} aria-label={item.title} className="inline-collection-panel">
       <div>{item.content}</div>
@@ -66,7 +68,7 @@ export function HomeCollections({ children }: { children: ReactNode }) {
     <nav className="section-box-nav graphic-preview" data-graphic="skyline" aria-label="Section navigation">
       {collections.map((item, index) => { return <button key={item.title} type="button" aria-label={item.title} aria-current={(active ?? 0) === index ? "page" : undefined} onClick={() => setActive(index === 0 || active === index ? null : index)} style={{ "--item": index } as CSSProperties}>
         <span className="graphic-art" aria-hidden="true">
-          <i style={{ "--bar-shade": (0.22 + index * 0.195).toFixed(2) } as CSSProperties} />
+          <i style={{ "--bar-shade": (0.22 + index * 0.16).toFixed(2) } as CSSProperties} />
         </span>
         <span className="bar-tooltip" aria-hidden="true"><span className="block px-3 py-2 font-medium text-foreground">{item.title}</span><span className="flex items-center justify-between gap-5 border-t border-border px-3 py-2 text-muted">Click to explore<MousePointer2 className="size-3.5" /></span></span>
       </button> })}
