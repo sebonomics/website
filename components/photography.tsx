@@ -13,6 +13,8 @@ export function Photography() {
     "Three-people-on-a-rocky-cliff-by-the-sea.jpg",
     "A-person-standing-on-a-tiled-roof-at-night.webp",
     "A-person-seated-on-a-rooftop-facing-a-lit-tower.webp",
+    "Two-friends-by-the-lit-bridge-at-night.webp",
+    "Three-friends-in-front-of-the-bridge-at-night.webp",
   ]
   const photos = [
     ...ordered.filter(name => files.includes(name)),
@@ -22,7 +24,7 @@ export function Photography() {
   if (!photos.length) return <p className="text-muted">Photos coming soon.</p>
 
   return (
-    <div className="photo-grid grid grid-cols-2 gap-2 sm:gap-3">
+    <div className="photo-grid grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
       {photos.map(name => {
         const src = `/photography/${encodeURIComponent(name)}`
         const title = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
