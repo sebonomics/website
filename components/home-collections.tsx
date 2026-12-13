@@ -30,7 +30,7 @@ function ExternalRow({ title, detail, href, showArrow = false }: { title: string
   return href ? <a href={href} target="_blank" rel="noopener noreferrer" className="collection-row">{content}</a> : <div className="collection-row">{content}</div>
 }
 
-export function HomeCollections({ children, photography }: { children: ReactNode; photography: ReactNode }) {
+export function HomeCollections({ children }: { children: ReactNode }) {
   const [active, setActive] = useState<number | null>(null)
   const { setTitle } = useSectionTitle()
   const collections = [
@@ -42,7 +42,6 @@ export function HomeCollections({ children, photography }: { children: ReactNode
       <ExternalRow title="Rivendell" detail="Early-stage venture fund" href="https://rivendellfund.com/" />
       <ExternalRow title="Tesseract" detail="Frontier hardware for AI inference" showArrow />
     </> },
-    { title: "Adventures", content: photography },
   ]
   const title = active === null ? "Sebastian Tan" : collections[active].title
   useEffect(() => {
