@@ -40,6 +40,7 @@ export function HomeCollections({ children }: { children: ReactNode }) {
     { title: "Projects", description: "Things I’m building", content: <>
       <ExternalRow title="Formenos" detail="L/S equity hedge fund" href="https://formenos.ai/" />
       <ExternalRow title="Rivendell" detail="Early-stage venture fund" href="https://rivendellfund.com/" />
+      <ExternalRow title="Gradient" detail="Trading card arbitrage scanner" href="https://gradient-tcg.vercel.app/" />
       <ExternalRow title="Tesseract" detail="Frontier hardware for AI inference" showArrow />
     </> },
   ]
