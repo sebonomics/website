@@ -2,8 +2,8 @@ export const projects = [
   {
     slug: "gradient",
     figure: {
-      src: "/projects/gradient.svg", width: 960, height: 480,
-      caption: "Two grading labels for the same card.",
+      src: "/projects/magikarp-front.jpg", back: "/projects/magikarp-back.jpg", width: 1081, height: 1800,
+      caption: "CGC grading scans of Magikarp XY143, Gem Mint 10.",
     },
     title: "Gradient",
     date: "2026-12",
@@ -15,16 +15,19 @@ export const projects = [
     },
     url: "https://gradient-tcg.vercel.app/",
     paragraphs: [
-      "How much is a 10 worth? For trading cards, the answer depends in part on who graded the card. A CGC 10 and a PSA 10 can sell for different prices, even when the cards underneath the labels are the same edition.",
-      "I built Gradient to find those gaps. The JavaScript scanner matches CGC 10 Pokémon cards on eBay with Collectr’s PSA 10 valuations. I use Astra 6.3 to estimate grades from listing photos and calculate the most I’d pay after grading and transaction fees.",
-      "The tricky part is figuring out how much of the gap survives regrading. There’s a fee to pay, time spent waiting, and a chance the card comes back a 9. That last possibility can change the whole calculation.",
+      "The Magikarp above was listed on eBay for $1,009.34. Collectr valued the same card in a PSA 10 at $2,312. The catch was that the 10 on the label came from CGC.",
+      "I built Gradient to find Pokémon cards where that gap might be worth paying to have the card regraded. The scanner matches CGC 10 listings on eBay with PSA 10 valuations for the same set, card number and variant.",
+      "The most useful part of a seller’s photo is often the barcode. We use Astra 6.3 to read it from the CGC label and pull up CGC’s high-resolution grading images of the front and back. That gives us a much better look at the card than a photo taken through a reflective plastic case.",
+      "Astra estimates centering by comparing the widths of opposite borders. It also checks the edges for whitening, the corners for wear and the surface for visible defects. A tiny white spot on a back corner can be easy to miss in a listing thumbnail.",
+      "Gradient flags the strongest candidates for me to review. I look at the scans, check the price and decide which cards to buy and send to PSA.",
+      "On some of those cards, the projected return is 50–70% after grading and selling fees if the card earns a PSA 10. Before I bid, I also want to know what I’d lose if it comes back a 9. That’s usually what sets my maximum price.",
     ],
   },
   {
     slug: "rivendell",
     figure: {
-      src: "/projects/rivendell.svg", width: 960, height: 480,
-      caption: "An illustration of the valley that gives Rivendell its name.",
+      src: "/projects/rivendell-home.jpg", width: 1200, height: 720,
+      caption: "Rivendell’s homepage.",
     },
     title: "Rivendell",
     date: "2026-11",
@@ -36,8 +39,10 @@ export const projects = [
     },
     url: "https://rivendellfund.com/",
     paragraphs: [
-      "Rivendell is where I invest in early-stage companies. It gives me a different way to think about a question I also spend time on at Formenos. What can I learn about a business from the evidence available today?",
-      "With a public company, I can often go back years and compare what management said with what happened. An early-stage company might have only a handful of customers. In that case, a useful place to start is with one of them. What did they do before the product existed, and what convinced them to switch?",
+      "At Rivendell, we invest in early-stage companies building AI infrastructure and applications. We write a $10,000 first check and introduce founders to other investors who can help close the rest of the round.",
+      "On the infrastructure side, I’m interested in what happens after an AI agent finishes a task. Say it takes the agent ten tries to get something right. What should it remember on the eleventh? Memorable turns the record of those attempts into a sequence of steps the agent can reuse.",
+      "On the applications side, I like to start with a specific job someone has to do every day. Before a patient can get a knee MRI, an orthopedic clinic may need to document why it’s necessary and get approval from the insurer. Auxo Health builds AI agents that handle coding, prior authorization and claims for those clinics.",
+      "When a company has only a handful of customers, I want to talk to one of them. What did they do before the product existed? What finally convinced them to switch?",
     ],
   },
   {
@@ -85,7 +90,7 @@ export const projects = [
       caption: "Ember, my eight-GPU mining rig, modeled in Shapr3D.",
     },
     date: "2019-06",
-    summary: "Multi-GPU Ethereum Mining Rig averaging 240 MH/s on eight Radeon RX 570 and RX 580 cards",
+    summary: "Multi-GPU Ethereum Mining Rig",
     listing: {
       compact: "Multi-GPU Ethereum Rig at 240 MH/s",
       mobile: "Multi-GPU Ethereum Mining Rig at 240 MH/s",

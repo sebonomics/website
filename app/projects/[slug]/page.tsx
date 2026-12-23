@@ -52,19 +52,18 @@ export default async function ProjectPost(props: Props) {
     <PageShell backHref="/">
       <article className="mt-4">
         <header className="mb-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <h1 className="text-base font-normal">{project.title}</h1>
-            {project.url && (
-              <a href={project.url} className="text-[13px] text-muted hover:text-foreground">
-                Visit site ↗
-              </a>
-            )}
-          </div>
+          <h1 className="text-base font-normal">{project.title}</h1>
           <p className="mt-3 text-base text-body-text">{project.summary}</p>
         </header>
         <figure className="mb-8">
-          <Image src={figure.src} width={figure.width} height={figure.height}
-            alt={figure.caption} priority className="h-auto w-full rounded" />
+          <div className="project-image" data-project={project.slug}>
+            <Image src={figure.src} width={figure.width} height={figure.height}
+              alt={figure.caption} priority />
+            {figure.back && (
+              <Image src={figure.back} width={figure.width} height={figure.height}
+                alt="Reverse of Magikarp XY143 in its CGC holder" priority />
+            )}
+          </div>
           <figcaption className="mt-2 text-xs leading-5 text-muted">{figure.caption}</figcaption>
         </figure>
         <div className="space-y-5 text-[15px] leading-[1.7]">
