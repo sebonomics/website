@@ -20,7 +20,7 @@ export default function Home() {
       />
       <h1 className="sr-only">Sebastian Tan</h1>
       <ContributionChart />
-      <p className="text-base leading-6 text-body-text">{intro}</p>
+      <p className="text-pretty">{intro}</p>
       <HomeSections />
     </PageShell>
   )

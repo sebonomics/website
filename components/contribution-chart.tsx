@@ -21,7 +21,7 @@ const activityColumns = Array.from({ length: 53 }, (_, column) =>
 
 export function ContributionChart() {
   return (
-    <div className="contribution-chart inline-collections pb-5" aria-hidden="true">
+    <div className="contribution-chart inline-collections" aria-hidden="true">
       <div className="wave-navigation">
         <div className="wave-group decorative-wave flex-1">
           <span className="wave-bars" aria-hidden="true">{activityColumns.flatMap((column, x) => column.map((cell, y) => <span key={`${x}-${y}`} style={{

@@ -35,7 +35,7 @@ export function HomeSections() {
     <div className="mt-10 mb-10 space-y-10">
       {sections.map(({ title, content }) => (
         <section id={title.toLowerCase()} key={title} className="scroll-mt-6">
-          <h2 className="mb-1 border-b border-border pb-2 text-base font-normal">{title}</h2>
+          <h2 className="mb-1 border-b border-border pb-2">{title}</h2>
           {content}
         </section>
       ))}

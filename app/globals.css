@@ -130,8 +130,8 @@ body::after {
   --color-cover: var(--cover);
   --color-cover-ink: var(--cover-ink);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -527,7 +527,7 @@ a.collection-row:is(:focus-visible, :active),
 
 @media (max-width: 639px) {
   .compact-home { padding-top: 12px; padding-bottom: 64px; }
-  .compact-home .inline-collections { margin-top: 4px; margin-bottom: 0; }
+  .compact-home .inline-collections { margin-top: 4px; margin-bottom: 22px; }
   .inline-collections > .about-copy { margin-top: 22px; }
   .compact-home .about-copy { gap: 12px; }
   .inline-collections .inline-collection-panel { padding-top: 20px; }
@@ -539,15 +539,31 @@ a.collection-row:is(:focus-visible, :active),
 
 /* Five section rectangles, with a compact desktop canvas. */
 @media (min-width: 768px) {
-  .wide-home > header > div, .wide-home > .page-content { max-width: 640px; padding-left: 32px; padding-right: 32px; }
+  .wide-home > header > div, .wide-home > .page-content { max-width: 614px; padding-left: 32px; padding-right: 32px; }
   .wide-home .header-actions { margin-left: auto; }
   .wide-home .about-copy, .wide-home .inline-collection-panel > div:not(:has(> .photo-grid)) { max-width: 640px; }
   .wide-home .section-box-nav.graphic-preview button { height: 64px; }
 }
 
-/* Fluid typography follows the available reading width. */
-.wide-home { --home-text-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem); }
-.wide-home > header > div > [aria-live] { font-size: clamp(0.9375rem, 0.8625rem + 0.25vw, 1.0625rem); }
-.wide-home .collection-row,
-.wide-home .inline-collection-panel article { font-size: var(--home-text-size); line-height: 1.6; }
-.wide-home .collection-row > span > span:last-child { font-size: clamp(0.75rem, 0.7rem + 0.167vw, 0.8333rem); line-height: 1.5; }
+.wide-home {
+  --secondary-text: rgb(0 0 0 / 64%);
+  --label-text: rgb(0 0 0 / 42%);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.56;
+  letter-spacing: -0.084px;
+}
+html:not(.dark) .wide-home { --foreground: #111; color: var(--foreground); }
+.dark .wide-home {
+  --secondary-text: rgb(255 255 255 / 70%);
+  --label-text: rgb(255 255 255 / 55%);
+}
+.site-name { font-weight: 400; line-height: 1.35; letter-spacing: -0.14px; }
+.compact-home h2, .wide-home .collection-row time { color: var(--label-text); }
+.wide-home .collection-row { font-size: 14px; line-height: 1.56; gap: 10px; }
+.wide-home .collection-row > span > span:first-child { font-weight: 460; }
+.wide-home .collection-row > span > span:last-child {
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--secondary-text);
+}

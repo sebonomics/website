@@ -11,8 +11,8 @@ export function ProjectList() {
         <li key={slug}>
           <Link href={`/projects/${slug}`} className="collection-row">
             <span>
-              <span className="block font-normal text-foreground">{title}</span>
-              <span className="mt-1 block text-[13px] text-muted">{summary}</span>
+              <span className="block text-foreground">{title}</span>
+              <span className="block text-muted">{summary}</span>
             </span>
             <time dateTime={date} className="text-[13px] tabular-nums text-muted">
               {date.slice(5)}/{date.slice(2, 4)}

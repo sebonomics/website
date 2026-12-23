@@ -1,11 +1,18 @@
 import { ProjectReturn } from "@/components/project-return"
 import type React from "react"
 import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
+import localFont from "next/font/local"
 import "./globals.css"
 
 
 import { siteDescription as description, siteUrl } from "@/lib/site"
+
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -70,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
