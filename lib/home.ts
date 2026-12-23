@@ -97,21 +97,7 @@ export type ExperienceRow = {
   blurb?: string
 }
 
-/**
- * Titles, dates, locations and highlights match LinkedIn.
- * NOTE: Bayes Street and a16z are not on LinkedIn — their dates are still guesses.
- */
 export const experience: ExperienceRow[] = [
-  {
-    company: "Andreessen Horowitz",
-    role: "Scout",
-    start: "Jan 2026",
-    end: "Present",
-    highlight: "$10k–$25k checks through the scout fund",
-    blurb: "Referral path into both the main fund and Speedrun.",
-    href: "https://a16z.com",
-    domain: "a16z.com",
-  },
   {
     company: "Palantir Technologies",
     role: "Intern",

@@ -2,4 +2,4 @@
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sebtan.com"
 
 export const siteDescription =
-  "Sebastian Tan — founder of Formenos, scout at a16z, previously Palantir and Beacon. Based in San Francisco."
+  "Sebastian Tan — founder of Formenos, previously Palantir and Beacon. Based in San Francisco."
