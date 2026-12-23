@@ -7,7 +7,7 @@ export const projects = [
     },
     title: "Gradient",
     date: "2026-12",
-    summary: "CGC 10 → PSA 10 Pokémon card arbitrage",
+    summary: "CGC 10 to PSA 10 Pokémon card arbitrage",
     url: "https://gradient-tcg.vercel.app/",
     paragraphs: [
       "How much is a 10 worth? For trading cards, the answer depends in part on who graded the card. A CGC 10 and a PSA 10 can sell for different prices, even when the cards underneath the labels are the same edition.",
@@ -38,7 +38,7 @@ export const projects = [
     },
     title: "Tesseract",
     date: "2026-09",
-    summary: "BiCS5 NAND inference · $460 parts budget",
+    summary: "BiCS5 NAND prototype for AI inference",
     paragraphs: [
       "What if the flash memory holding a model’s weights could also do some of the math? That’s the idea I’m exploring with Tesseract.",
       "I’m investigating Kioxia BiCS5 NAND in 132-pin BGA packages. The idea is to encode weights in the states of memory cells and sum their currents to perform matrix-vector multiplication.",
@@ -53,7 +53,7 @@ export const projects = [
     },
     title: "Formenos",
     date: "2026-04",
-    summary: "Long/short equities · P&L by position",
+    summary: "Long/short equity fund with custom P&L tools",
     url: "https://formenos.ai/",
     paragraphs: [
       "I run Formenos, a long/short equity hedge fund. Part of the work is building the software I use to follow the portfolio.",
@@ -69,7 +69,7 @@ export const projects = [
       caption: "Ember, my eight-GPU mining rig, modeled in Shapr3D.",
     },
     date: "2019-06",
-    summary: "8 Radeon RX 570/580 GPUs · ~240 MH/s",
+    summary: "Eight Radeon GPUs mining at 240 MH/s",
     paragraphs: [
       "In middle school, I built an Ethereum mining rig in my basement with eight AMD Radeon RX 570 and RX 580 graphics cards.",
       "I installed HiveOS, configured the mining software, and connected the rig to a mining pool and my wallet. HiveOS let me monitor each card’s temperature, uptime, and hash rate. Together the cards averaged about 240 million hashes per second.",
