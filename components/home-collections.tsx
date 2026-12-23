@@ -2,13 +2,11 @@ import { writingPostHref, writingPosts } from "@/lib/writing"
 import { reading } from "@/lib/reading"
 import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
-import { RevealProjects } from "@/components/reveal-projects"
 import { projects } from "@/lib/projects"
 
 export function ProjectList() {
   return (
     <ul>
-      <RevealProjects />
       {projects.map(({ slug, title, date, summary }) => (
         <li key={slug}>
           <Link href={`/projects/${slug}`} className="collection-row">

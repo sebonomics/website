@@ -28,7 +28,7 @@ export default async function ProjectPost(props: Props) {
   const project = await getProject(props)
   const { figure } = project
   return (
-    <PageShell backHref="/#projects">
+    <PageShell backHref="/">
       <article className="mt-4">
         <header className="mb-5">
           <h1 className="text-base font-normal">{project.title}</h1>
