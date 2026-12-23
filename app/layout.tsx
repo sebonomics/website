@@ -1,3 +1,4 @@
+import { ProjectReturn } from "@/components/project-return"
 import type React from "react"
 import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
@@ -75,6 +76,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        <ProjectReturn />
       </body>
     </html>
   )

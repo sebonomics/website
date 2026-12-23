@@ -26,7 +26,7 @@ export type AboutItem = { html: string }
  */
 export const aboutItems: AboutItem[] = [
   {
-    html: `Hey, I'm Sebastian. I'm interested in investing, inference, chips, philosophy, and more. I love the outdoors, house music, my digital camera app, and spending time with amazing people I'm lucky to call friends.`,
+    html: `Hey, I'm Sebastian. I'm interested in investing, inference, chips, philosophy, and more. I love the outdoors, house music, and spending time with amazing people I'm lucky to call friends.`,
   },
   {
     html: `In middle school, I loved building computers. I turned one of them into an Ethereum mine in my basement and almost blew up our house.`,
