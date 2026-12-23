@@ -13,7 +13,7 @@ export type Reading = {
 }
 
 /**
- * Favorite essays and things worth re-reading. Add rows here and they show up on /reading.
+ * Books on the reading list. Add rows here and they show up on /reading.
  *
  * Example:
  * {
@@ -25,6 +25,19 @@ export type Reading = {
  * },
  */
 export const reading: Reading[] = [
+  {
+    title: "Zero to One",
+    author: "Peter Thiel with Blake Masters",
+    href: "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/",
+  },
+  {
+    title: "The Republic",
+    author: "Plato",
+    href: "https://www.gutenberg.org/ebooks/1497",
+  },
+]
+
+export const essays: Reading[] = [
   {
     title: "How to Earn a Billion Dollars",
     author: "Paul Graham",

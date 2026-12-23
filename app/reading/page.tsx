@@ -5,7 +5,7 @@ import { PageShell } from "@/components/page-shell"
 
 export const metadata: Metadata = {
   title: "Reading",
-  description: "Favorite essays and things worth re-reading — Sebastian Tan",
+  description: "Books worth re-reading — Sebastian Tan",
 }
 
 export default function ReadingPage() {

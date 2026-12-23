@@ -1,10 +1,12 @@
+import type { ReactNode } from "react"
 import { fellowships } from "@/lib/fellowships"
 import { experience } from "@/lib/home"
 import { ChevronDown } from "lucide-react"
 import { CollectionRow, ProjectList, ReadingList, WritingList } from "@/components/home-collections"
 
-export function HomeSections() {
+export function HomeSections({ bio }: { bio: ReactNode }) {
   const sections = [
+    { title: "Bio", content: bio },
     { title: "Projects", content: <ProjectList /> },
     {
       title: "Fellowships",
@@ -19,9 +21,8 @@ export function HomeSections() {
       )),
     },
     { title: "Reading", content: <ReadingList /> },
-    { title: "Writing", content: <WritingList /> },
     {
-      title: "Learning",
+      title: "Watching",
       content: (
         <CollectionRow
           title="LLM Pre-Training in 35 Minutes"
@@ -30,6 +31,7 @@ export function HomeSections() {
         />
       ),
     },
+    { title: "Writing", content: <WritingList /> },
   ]
 
   return (

@@ -100,7 +100,7 @@ export type ExperienceRow = {
 export const experience: ExperienceRow[] = [
   {
     company: "Palantir Technologies",
-    role: "Intern",
+    role: "Built data infrastructure for Palantir Foundry",
     start: "Aug 2025",
     end: "Nov 2025",
     location: "New York City Metropolitan Area",
@@ -111,7 +111,7 @@ export const experience: ExperienceRow[] = [
   },
   {
     company: "Willow Voice",
-    role: "Intern",
+    role: "",
     start: "",
     end: "",
     href: "https://willowvoice.com",
@@ -119,7 +119,7 @@ export const experience: ExperienceRow[] = [
   },
   {
     company: "Code Four",
-    role: "Intern",
+    role: "Built outreach tools for thousands of police departments",
     start: "Jun 2025",
     end: "Aug 2025",
     location: "Pennsylvania, United States",

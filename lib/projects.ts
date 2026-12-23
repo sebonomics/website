@@ -1,6 +1,10 @@
 export const projects = [
   {
     slug: "gradient",
+    figure: {
+      src: "/projects/gradient.svg", width: 960, height: 480,
+      caption: "Two grading labels for the same card.",
+    },
     title: "Gradient",
     date: "2026-12",
     summary: "Cross-grade arbitrage engine for Pokémon cards",
@@ -13,6 +17,10 @@ export const projects = [
   },
   {
     slug: "rivendell",
+    figure: {
+      src: "/projects/rivendell.svg", width: 960, height: 480,
+      caption: "An illustration of the valley that gives Rivendell its name.",
+    },
     title: "Rivendell",
     date: "2026-11",
     summary: "Early-stage venture fund",
@@ -24,6 +32,10 @@ export const projects = [
   },
   {
     slug: "tesseract",
+    figure: {
+      src: "/projects/tesseract.svg", width: 960, height: 480,
+      caption: "Conceptual view of stacked NAND memory arrays.",
+    },
     title: "Tesseract",
     date: "2026-09",
     summary: "Analog NAND compute-in-memory for AI inference",
@@ -35,6 +47,10 @@ export const projects = [
   },
   {
     slug: "formenos",
+    figure: {
+      src: "/projects/formenos.svg", width: 960, height: 480,
+      caption: "Long and short positions in a hypothetical portfolio.",
+    },
     title: "Formenos",
     date: "2026-04",
     summary: "Long/short equity hedge fund",
@@ -48,6 +64,10 @@ export const projects = [
   {
     slug: "ember",
     title: "Ember",
+    figure: {
+      src: "/projects/ember.jpg", width: 1920, height: 1124,
+      caption: "Ember, my eight-GPU mining rig, modeled in Shapr3D.",
+    },
     date: "2019-06",
     summary: "Eight GPUs mining Ethereum at 240 MH/s",
     paragraphs: [
