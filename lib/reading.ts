@@ -41,13 +41,6 @@ export const reading: Reading[] = [
     domain: "wsj.com",
   },
   {
-    title: "The Allegory of the Cave",
-    author: "Plato",
-    kind: "Essay",
-    href: "https://web.sbu.edu/theology/bychkov/plato%20republic%207.pdf",
-    domain: "sbu.edu",
-  },
-  {
     title: "How to Get Rich",
     author: "Naval Ravikant",
     kind: "Thread",
