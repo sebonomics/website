@@ -8,9 +8,9 @@ export function HomeSections() {
     { title: "Projects", content: <ProjectList /> },
     {
       title: "Investments",
-      content: investments.map(({ company, stage, date, href }) => (
+      content: investments.map(({ company, stage, href }) => (
         <CollectionRow key={company} title={company} href={href}
-          detail={[stage, date].filter(Boolean).join(" · ")} />
+          detail={stage ?? ""} />
       )),
     },
     {

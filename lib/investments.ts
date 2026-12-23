@@ -15,25 +15,17 @@ export type Investment = {
   fit?: "contain" | "cover"
 }
 
-/**
- * Scout checks. Add rows here and they show up on /investments.
- *
- * Example:
- * {
- *   company: "Acme",
- *   stage: "Pre-seed",
- *   date: "Feb 2026",
- *   note: "Agents for warehouse ops",
- *   href: "https://acme.com",
- *   domain: "acme.com",
- * },
- */
+// Investments listed on the homepage. Sourced companies stay separate.
 export const investments: Investment[] = [
-  { company: "Memorable", stage: "Pre-Seed", date: "Aug 2026", href: "https://memorable.sh/" },
-  { company: "Volaren", stage: "Pre-Seed", date: "Jul 2026", href: "https://www.volaren.ai/" },
   { company: "Anticipate", stage: "Pre-Seed", date: "Jul 2026", href: "https://www.useanticipate.com/" },
-  { company: "Merchant", stage: "Pre-Seed", date: "Aug 2026", href: "https://www.merchantgo.com/" },
   { company: "Auxo Health", stage: "Pre-Seed", date: "Oct 2026", href: "https://auxohealth.co/" },
+  { company: "Brylo", stage: "Pre-Seed", href: "https://brylo.ai/" },
+  { company: "Crete Labs", stage: "Pre-Seed", href: "https://www.cretelabs.ai/" },
+  { company: "June Automation", stage: "Pre-Seed", href: "https://juneauto.com/" },
+  { company: "Memorable", stage: "Pre-Seed", date: "Aug 2026", href: "https://memorable.sh/" },
+  { company: "Merchant", stage: "Pre-Seed", date: "Aug 2026", href: "https://www.merchantgo.com/" },
+  { company: "Presonance", stage: "Pre-Seed", href: "https://presonance.tech/" },
+  { company: "Volaren", stage: "Pre-Seed", date: "Jul 2026", href: "https://www.volaren.ai/" },
 ]
 
 export const sourced: Investment[] = [
