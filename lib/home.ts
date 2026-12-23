@@ -111,7 +111,7 @@ export const experience: ExperienceRow[] = [
   },
   {
     company: "Willow Voice",
-    role: "",
+    role: "Platform engineering and SQL analytics in Basedash",
     start: "",
     end: "",
     href: "https://willowvoice.com",
