@@ -33,17 +33,13 @@ export const projects = [
   {
     slug: "tesseract",
     figure: {
-      src: "/projects/t972-tray.png", width: 1800, height: 1200,
+      src: "/projects/tesseract/figure", width: 1800, height: 1200,
       caption: "T972 tray with three PCIe x16 cards, modeled in Shapr3D.",
     },
     title: "Tesseract",
     date: "2026-09",
     summary: "NAND matrix multiplication on a $460 budget",
-    paragraphs: [
-      "What if the flash memory holding a model’s weights could also do some of the math? That’s the idea I’m exploring with Tesseract.",
-      "I’m investigating Kioxia BiCS5 NAND in 132-pin BGA packages. The idea is to encode weights in the states of memory cells and sum their currents to perform matrix-vector multiplication.",
-      "The prototype has a parts budget of about $460. My longer-term target is to run models with trillions of parameters at hundreds of tokens per second. I haven’t demonstrated that throughput yet.",
-    ],
+    paragraphs: [],
   },
   {
     slug: "formenos",

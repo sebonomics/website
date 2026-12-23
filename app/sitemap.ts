@@ -7,7 +7,7 @@ import { writingPosts, writingPostHref } from "@/lib/writing"
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
 
-  const pages = ["", "/writing", "/reading", "/projects", ...projects.map(p => `/projects/${p.slug}`)].map((path) => ({
+  const pages = ["", "/writing", "/reading", "/projects", ...projects.filter(p => p.slug !== "tesseract").map(p => `/projects/${p.slug}`)].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
