@@ -37,6 +37,12 @@ export function HomeSections() {
       )),
     },
     {
+      title: "Press",
+      content: press.map(({ title, outlet, href }) => (
+        <CollectionRow key={href} title={title} detail={outlet} href={href} />
+      )),
+    },
+    {
       title: "Investments",
       content: investments.map(({ company, note, mobileNote, fullNote, href }) => (
         <CollectionRow key={company} title={company.split(" ")[0]} href={href}
@@ -45,12 +51,6 @@ export function HomeSections() {
             <span className="hidden min-[380px]:inline min-[570px]:hidden">{mobileNote}</span>
             <span className="hidden min-[570px]:inline">{fullNote}</span>
           </>} />
-      )),
-    },
-    {
-      title: "Press",
-      content: press.map(({ title, outlet, href }) => (
-        <CollectionRow key={href} title={title} detail={outlet} href={href} />
       )),
     },
     { title: "Reading", content: <ReadingList /> },

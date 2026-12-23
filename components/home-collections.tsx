@@ -7,12 +7,16 @@ import { projects } from "@/lib/projects"
 export function ProjectList() {
   return (
     <ul>
-      {projects.map(({ slug, title, summary }) => (
+      {projects.map(({ slug, title, listing }) => (
         <li key={slug}>
           <Link href={`/projects/${slug}`} className="collection-row">
             <span>
               <span className="block text-foreground">{title}</span>
-              <span className="block text-muted">{summary}</span>
+              <span className="block text-muted">
+                <span className="min-[380px]:hidden">{listing.compact}</span>
+                <span className="hidden min-[380px]:inline min-[590px]:hidden">{listing.mobile}</span>
+                <span className="hidden min-[590px]:inline">{listing.full}</span>
+              </span>
             </span>
             <ArrowUpRight aria-hidden="true" className="shrink-0 text-muted" />
           </Link>

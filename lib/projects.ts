@@ -8,6 +8,11 @@ export const projects = [
     title: "Gradient",
     date: "2026-12",
     summary: "AI pregrading for CGC to PSA card arbitrage",
+    listing: {
+      compact: "AI scanner for CGC to PSA arbitrage",
+      mobile: "AI pricing of CGC 10 to PSA 10 grading spreads",
+      full: "AI scanner matching eBay Pokémon listings to PSA 10 prices after grading fees",
+    },
     url: "https://gradient-tcg.vercel.app/",
     paragraphs: [
       "How much is a 10 worth? For trading cards, the answer depends in part on who graded the card. A CGC 10 and a PSA 10 can sell for different prices, even when the cards underneath the labels are the same edition.",
@@ -24,6 +29,11 @@ export const projects = [
     title: "Rivendell",
     date: "2026-11",
     summary: "Venture fund backing friends’ startups",
+    listing: {
+      compact: "Pre-seed AI and robotics fund",
+      mobile: "Pre-seed fund for AI, robotics and gene editing",
+      full: "Pre-seed venture fund backing gene editing, robotics and AI infrastructure",
+    },
     url: "https://rivendellfund.com/",
     paragraphs: [
       "Rivendell is where I invest in early-stage companies. It gives me a different way to think about a question I also spend time on at Formenos. What can I learn about a business from the evidence available today?",
@@ -39,6 +49,11 @@ export const projects = [
     title: "Tesseract",
     date: "2026-09",
     summary: "NAND matrix multiplication on a $460 budget",
+    listing: {
+      compact: "$460 NAND compute prototype design",
+      mobile: "$460 NAND design for in-memory matrix math",
+      full: "In-memory matrix multiplication on NAND flash with a $460 prototype budget",
+    },
     paragraphs: [],
   },
   {
@@ -50,6 +65,11 @@ export const projects = [
     title: "Formenos",
     date: "2026-04",
     summary: "Long/short equity fund with in-house analytics",
+    listing: {
+      compact: "Long/short fund with P&L attribution",
+      mobile: "Long/short equities with per-position P&L",
+      full: "Long/short equity hedge fund with in-house position-level P&L attribution",
+    },
     url: "https://formenos.ai/",
     paragraphs: [
       "I run Formenos, a long/short equity hedge fund. Part of the work is building the software I use to follow the portfolio.",
@@ -66,6 +86,11 @@ export const projects = [
     },
     date: "2019-06",
     summary: "Eight-GPU Ethash rig delivering 240 MH/s",
+    listing: {
+      compact: "8-GPU Ethereum rig at 240 MH/s",
+      mobile: "8 GPUs mining ETH at 240 MH/s, $50/day peak",
+      full: "Eight-GPU Ethereum rig averaging 240 MH/s and earning up to $50 a day",
+    },
     paragraphs: [
       "In middle school, I loved building computers. At some point I decided to see how much Ethereum I could mine in our basement. I ended up with eight graphics cards in one machine, a mix of AMD Radeon RX 570s and RX 580s.",
       "Getting all eight cards running was only half the project. Every card needed power and a steady supply of cool air. Whatever heat the fans pulled off the cards ended up in the basement. In effect, I’d built a space heater that paid me in Ethereum.",
