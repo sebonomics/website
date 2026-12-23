@@ -22,7 +22,7 @@ export function ProjectList() {
   )
 }
 
-export function CollectionRow({ title, detail, href }: { title: string; detail: string; href?: string }) {
+export function CollectionRow({ title, detail, href }: { title: string; detail: React.ReactNode; href?: string }) {
   const content = (
     <span>
       <span className="block text-foreground">{title}</span>

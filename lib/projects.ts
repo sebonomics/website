@@ -67,8 +67,10 @@ export const projects = [
     date: "2019-06",
     summary: "Eight-GPU Ethash rig delivering 240 MH/s",
     paragraphs: [
-      "In middle school, I built an Ethereum mining rig in my basement with eight AMD Radeon RX 570 and RX 580 graphics cards.",
-      "I installed HiveOS, configured the mining software, and connected the rig to a mining pool and my wallet. HiveOS let me monitor each card’s temperature, uptime, and hash rate. Together the cards averaged about 240 million hashes per second.",
+      "In middle school, I loved building computers. At some point I decided to see how much Ethereum I could mine in our basement. I ended up with eight graphics cards in one machine, a mix of AMD Radeon RX 570s and RX 580s.",
+      "Getting all eight cards running was only half the project. Every card needed power and a steady supply of cool air. Whatever heat the fans pulled off the cards ended up in the basement. In effect, I’d built a space heater that paid me in Ethereum.",
+      "I installed HiveOS, configured the mining software, and joined a mining pool. My rig contributed computing power alongside other miners, and the pool sent my share of the rewards to my Ethereum wallet.",
+      "Across all eight GPUs, the rig averaged 240 MH/s on Ethash. At its peak, it earned me about $50 a day.",
     ],
   },
 ]

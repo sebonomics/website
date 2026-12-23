@@ -20,9 +20,13 @@ export function HomeSections() {
     },
     {
       title: "Investments",
-      content: investments.map(({ company, note, href }) => (
+      content: investments.map(({ company, note, mobileNote, fullNote, href }) => (
         <CollectionRow key={company} title={company.split(" ")[0]} href={href}
-          detail={note ?? ""} />
+          detail={<>
+            <span className="min-[380px]:hidden">{note}</span>
+            <span className="hidden min-[380px]:inline min-[570px]:hidden">{mobileNote}</span>
+            <span className="hidden min-[570px]:inline">{fullNote}</span>
+          </>} />
       )),
     },
     { title: "Reading", content: <ReadingList /> },
@@ -41,7 +45,7 @@ export function HomeSections() {
   ]
 
   return (
-    <div className="mt-10 mb-10 space-y-[30px]">
+    <div className="mt-7 mb-10 space-y-[30px]">
       {sections.filter(section => !section.hidden).map(({ title, content }) => (
         <section id={title.toLowerCase()} key={title} className="scroll-mt-6">
           <h2 className="mb-1 border-b border-border pb-2">{title}</h2>
