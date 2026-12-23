@@ -12,7 +12,7 @@ export function PageShell({ children, compact = false, backHref }: { children: R
             {backHref ? (
               <Link href={backHref} className="site-name hover:text-muted">← Back</Link>
             ) : (
-              <Link href="/" className="site-name">Sebastian Tan</Link>
+              <Link href="/" className="site-name site-identity">Sebastian Tan</Link>
             )}
             <div className="header-actions flex shrink-0 items-center gap-3">
               <SocialLinks variant="icons" className="social-header" iconClassName="size-[14px]" />

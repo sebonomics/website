@@ -17,14 +17,14 @@ export type Investment = {
 
 // Investments listed on the homepage. Sourced companies stay separate.
 export const investments: Investment[] = [
-  { company: "Auxo Health", note: "AI agents for orthopedic coding, prior authorization and claims", stage: "Pre-Seed", date: "Oct 2026", href: "https://auxohealth.co/" },
-  { company: "Brylo", note: "Gene editing lab developing a foundation model", stage: "Pre-Seed", href: "https://brylo.ai/" },
-  { company: "Crete Labs", note: "Physics-based failure detection and post-training data for robotics", stage: "Pre-Seed", href: "https://www.cretelabs.ai/" },
-  { company: "June Automation", note: "AI agents that turn missed calls and ad leads into booked appointments", stage: "Pre-Seed", href: "https://juneauto.com/" },
-  { company: "Memorable", note: "Procedural memory that turns AI agent traces into reusable workflows", stage: "Pre-Seed", date: "Aug 2026", href: "https://memorable.sh/" },
-  { company: "Merchant", note: "AI ticket search and price tracking across five major marketplaces", stage: "Pre-Seed", date: "Aug 2026", href: "https://www.merchantgo.com/" },
-  { company: "Presonance", note: "Simulating brain responses to video ads before launch", stage: "Pre-Seed", href: "https://presonance.tech/" },
-  { company: "Volaren", note: "AI portfolio management with rebalancing and tax-loss harvesting", stage: "Pre-Seed", date: "Jul 2026", href: "https://www.volaren.ai/" },
+  { company: "Auxo Health", note: "AI billing for orthopedic clinics", stage: "Pre-Seed", date: "Oct 2026", href: "https://auxohealth.co/" },
+  { company: "Brylo", note: "Foundation model for gene editing", stage: "Pre-Seed", href: "https://brylo.ai/" },
+  { company: "Crete Labs", note: "Physics-based robot failure detection", stage: "Pre-Seed", href: "https://www.cretelabs.ai/" },
+  { company: "June Automation", note: "AI receptionists for local businesses", stage: "Pre-Seed", href: "https://juneauto.com/" },
+  { company: "Memorable", note: "Workflow memory for AI agents", stage: "Pre-Seed", date: "Aug 2026", href: "https://memorable.sh/" },
+  { company: "Merchant", note: "Ticket prices across five platforms", stage: "Pre-Seed", date: "Aug 2026", href: "https://www.merchantgo.com/" },
+  { company: "Presonance", note: "Modeling brain responses to video ads", stage: "Pre-Seed", href: "https://presonance.tech/" },
+  { company: "Volaren", note: "AI portfolios with tax-loss harvesting", stage: "Pre-Seed", date: "Jul 2026", href: "https://www.volaren.ai/" },
 ]
 
 export const sourced: Investment[] = [

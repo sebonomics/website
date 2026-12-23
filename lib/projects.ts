@@ -33,8 +33,8 @@ export const projects = [
   {
     slug: "tesseract",
     figure: {
-      src: "/projects/tesseract.svg", width: 960, height: 480,
-      caption: "Conceptual view of stacked NAND memory arrays.",
+      src: "/projects/t972-tray.png", width: 1800, height: 1200,
+      caption: "T972 tray with three PCIe x16 cards, modeled in Shapr3D.",
     },
     title: "Tesseract",
     date: "2026-09",
