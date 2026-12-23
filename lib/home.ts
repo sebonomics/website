@@ -35,7 +35,7 @@ export const aboutItems: AboutItem[] = [
     html: `In high school, I built an employment algorithm for people with criminal records and competed internationally for the United States in economics.`,
   },
   {
-    html: `After high school, I took a gap year from <a class="notion-link" href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford</a> to work at <a class="notion-link" href="https://www.palantir.com/" target="_blank" rel="noopener noreferrer">Palantir</a> in New York. I originally grew up in Pittsburgh and I live in San Francisco today.`,
+    html: `After high school, I took a gap year from Stanford to work at Palantir in New York. I originally grew up in Pittsburgh and I live in San Francisco today.`,
   },
 ]
 
