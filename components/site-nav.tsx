@@ -7,13 +7,6 @@ export function HomeSections() {
   const sections = [
     { title: "Projects", content: <ProjectList /> },
     {
-      title: "Investments",
-      content: investments.map(({ company, stage, href }) => (
-        <CollectionRow key={company} title={company} href={href}
-          detail={stage ?? ""} />
-      )),
-    },
-    {
       title: "Fellowships",
       content: fellowships.map(({ name, description, href }) => (
         <CollectionRow key={name} title={name} detail={description} href={href} />
@@ -23,6 +16,13 @@ export function HomeSections() {
       title: "Experience",
       content: experience.filter(row => !row.hidden).map(({ company, role, href }) => (
         <CollectionRow key={company} title={company} detail={role} href={href} />
+      )),
+    },
+    {
+      title: "Investments",
+      content: investments.map(({ company, stage, href }) => (
+        <CollectionRow key={company} title={company} href={href}
+          detail={stage ?? ""} />
       )),
     },
     { title: "Reading", content: <ReadingList /> },
