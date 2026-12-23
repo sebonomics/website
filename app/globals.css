@@ -601,6 +601,6 @@ html:not(.dark) .wide-home { --foreground: #111; color: var(--foreground); }
   min-height: 0;
   object-fit: contain;
 }
-.project-image[data-project="rivendell"] { background: #181711; padding-block: 2%; }
+.project-image[data-project="rivendell"] { background: #181711; padding-block: 1%; }
 .project-image[data-project="formenos"] img,
 .project-image[data-project="gradient"] img { object-fit: cover; }

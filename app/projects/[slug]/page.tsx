@@ -49,6 +49,13 @@ export default async function ProjectPost(props: Props) {
     ? JSON.parse(decryptContent(await readFile(join(process.cwd(), "private/article.enc"))).toString())
     : project.paragraphs
   const { figure, sections } = project
+  const projectDate = (
+    <time className={styles.date} dateTime={project.date}>
+      {new Date(project.date + "-01").toLocaleDateString("en-US", {
+        month: "long", year: "numeric", timeZone: "UTC",
+      })}
+    </time>
+  )
   const contents = (
     <ol>
       {sections.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
@@ -58,7 +65,7 @@ export default async function ProjectPost(props: Props) {
     <PageShell backHref="/" contentClassName={styles.page}>
       <div className={styles.layout}>
         <nav aria-label="In This Article" className={styles.sidebar}>
-          <p>In This Article</p>
+          <p>In This Article{projectDate}</p>
           {contents}
         </nav>
         <article className={styles.post}>
@@ -74,7 +81,7 @@ export default async function ProjectPost(props: Props) {
             <figcaption>{figure.caption}</figcaption>
           </figure>
           <details className={styles.contents}>
-            <summary>In This Article</summary>
+            <summary>In This Article{projectDate}</summary>
             {contents}
           </details>
           <div className={styles.prose}>
