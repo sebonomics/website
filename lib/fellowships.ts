@@ -6,7 +6,7 @@ export const fellowships = [
   },
   {
     name: "Notable Capital Fellow",
-    description: "Venture capital and startup strategy",
+    description: "Mentorship from $1B+ founders",
     href: "https://www.notablecap.com/next-gen",
   },
   {

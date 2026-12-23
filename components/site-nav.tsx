@@ -20,9 +20,9 @@ export function HomeSections() {
     },
     {
       title: "Investments",
-      content: investments.map(({ company, stage, href }) => (
-        <CollectionRow key={company} title={company} href={href}
-          detail={stage ?? ""} />
+      content: investments.map(({ company, note, href }) => (
+        <CollectionRow key={company} title={company.split(" ")[0]} href={href}
+          detail={note ?? ""} />
       )),
     },
     { title: "Reading", content: <ReadingList /> },
