@@ -13,11 +13,7 @@ export function ProjectReturn() {
     previous.current = path
     if (!fromPost || path !== "/") return
 
-    const projects = document.querySelector<HTMLDetailsElement>("details#projects")
-    if (projects) {
-      projects.open = true
-      projects.scrollIntoView({ block: "nearest" })
-    }
+    document.getElementById("projects")?.scrollIntoView({ block: "start" })
   }, [path])
 
   return null
