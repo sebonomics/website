@@ -3,6 +3,24 @@ import { fellowships } from "@/lib/fellowships"
 import { experience } from "@/lib/home"
 import { CollectionRow, ProjectList, ReadingList, WritingList } from "@/components/home-collections"
 
+const press = [
+  {
+    title: "Palantir’s ‘Meritocracy Fellowship’",
+    outlet: "The Wall Street Journal",
+    href: "https://www.wsj.com/lifestyle/careers/palantirs-meritocracy-fellowship-c52fc4ad",
+  },
+  {
+    title: "Eric Schmidt Is Looking for Exceptional Teens",
+    outlet: "TIME Magazine",
+    href: "https://time.com/5915269/eric-schmidt-future-leadership-ai/",
+  },
+  {
+    title: "Anti-College Internship for High School Grads",
+    outlet: "Business Insider",
+    href: "https://www.businessinsider.com/palantir-launches-anti-college-internship-for-high-school-grads-2025-4",
+  },
+]
+
 export function HomeSections() {
   const sections = [
     { title: "Projects", content: <ProjectList /> },
@@ -27,6 +45,12 @@ export function HomeSections() {
             <span className="hidden min-[380px]:inline min-[570px]:hidden">{mobileNote}</span>
             <span className="hidden min-[570px]:inline">{fullNote}</span>
           </>} />
+      )),
+    },
+    {
+      title: "Press",
+      content: press.map(({ title, outlet, href }) => (
+        <CollectionRow key={href} title={title} detail={outlet} href={href} />
       )),
     },
     { title: "Reading", content: <ReadingList /> },
