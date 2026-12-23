@@ -1,45 +1,48 @@
-"use client"
+import { fellowships } from "@/lib/fellowships"
+import { experience } from "@/lib/home"
+import { ChevronDown } from "lucide-react"
+import { CollectionRow, ProjectList, ReadingList, WritingList } from "@/components/home-collections"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { ScrambleText } from "@/components/scramble-text"
-
-const pages = [
-  { href: "/reading", label: "Reading" },
-  { href: "/writing", label: "Writing" },
-]
-
-/**
- * A small, text-first navigation. The name is home; the rest is deliberately
- * quiet so the page content—not the chrome—gets the attention.
- */
-export function SiteNav() {
-  const pathname = usePathname()
+export function HomeSections() {
+  const sections = [
+    { title: "Projects", content: <ProjectList /> },
+    {
+      title: "Fellowships",
+      content: fellowships.map(({ name, description, href }) => (
+        <CollectionRow key={name} title={name} detail={description} href={href} />
+      )),
+    },
+    {
+      title: "Experience",
+      content: experience.map(({ company, role, href }) => (
+        <CollectionRow key={company} title={company} detail={role} href={href} />
+      )),
+    },
+    { title: "Reading", content: <ReadingList /> },
+    { title: "Writing", content: <WritingList /> },
+    {
+      title: "Learning",
+      content: (
+        <CollectionRow
+          title="LLM Pre-Training in 35 Minutes"
+          detail="Zachary Huang · YouTube"
+          href="https://www.youtube.com/watch?v=qLEBXkHb_w4&t=326s"
+        />
+      ),
+    },
+  ]
 
   return (
-    <nav
-      aria-label="Pages"
-      className="notion-scroll -mx-1 flex min-w-0 flex-1 items-center gap-3 overflow-x-auto px-1 py-1 font-sans"
-      style={{ scrollbarWidth: "none" }}
-    >
-      <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="shrink-0 whitespace-nowrap text-sm leading-6 text-foreground">
-        <ScrambleText>About</ScrambleText>
-      </Link>
-      {pages.map(({ href, label }) => {
-        const active = href === "/" ? pathname === "/" : pathname.startsWith(href)
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active ? "page" : undefined}
-            className={`shrink-0 whitespace-nowrap text-sm leading-6 transition-colors ${
-              active ? "text-foreground" : "text-muted hover:text-foreground"
-            }`}
-          >
-            <ScrambleText>{label}</ScrambleText>
-          </Link>
-        )
-      })}
-    </nav>
+    <div className="mt-8 mb-10">
+      {sections.map(({ title, content }) => (
+        <details id={title.toLowerCase()} key={title} className="group border-t border-border last:border-b">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-normal hover:text-muted [&::-webkit-details-marker]:hidden">
+            {title}
+            <ChevronDown aria-hidden="true" className="size-4 text-muted group-open:rotate-180 motion-safe:transition-transform" />
+          </summary>
+          <div className="pb-4">{content}</div>
+        </details>
+      ))}
+    </div>
   )
 }

@@ -1,42 +1,27 @@
-export type Fellowship = {
-  program: string
-  role: string
-  start?: string
-  end?: string
-  href?: string
-  /** favicon domain, or a local logo path via `logo` */
-  domain?: string
-  logo?: string
-  initial?: string
-}
-
-/**
- * NOTE: dates are blank until you fill them in, and the favicon domains below are
- * my best guess at each program's site — swap any that point somewhere wrong.
- */
-export const fellowships: Fellowship[] = [
+export const fellowships = [
   {
-    program: "ZFellows",
-    role: "Fellow",
-    href: "https://www.zfellows.com",
-    domain: "zfellows.com",
+    name: "Palantir Meritocracy Fellow",
+    description: "Data infrastructure for Palantir Foundry",
+    href: "https://www.palantir.com/careers/students-and-early-talent",
   },
   {
-    program: "Rhodes Trust",
-    role: "Fellow",
-    href: "https://www.risefortheworld.org",
-    domain: "risefortheworld.org",
+    name: "Notable Capital Fellow",
+    description: "Venture capital and startup strategy",
+    href: "https://www.notablecap.com/next-gen",
   },
   {
-    program: "Notable Capital",
-    role: "Fellow",
-    href: "https://www.notablecap.com",
-    domain: "notablecap.com",
+    name: "Y-Combinator Fellow",
+    description: "Working on Tesseract Inference",
+    href: "https://www.ycombinator.com/",
   },
   {
-    program: "Comma Capital",
-    role: "Fellow",
-    href: "https://comma.vc",
-    domain: "comma.vc",
+    name: "Comma Capital Fellow",
+    description: "Early-stage network for student founders",
+    href: "https://comma.vc/",
+  },
+  {
+    name: "Rise Global Fellow",
+    description: "Funded by the Rhodes Trust and Eric Schmidt",
+    href: "https://www.risefortheworld.org/",
   },
 ]

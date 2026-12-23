@@ -1,4 +1,5 @@
-import { HomeCollections } from "@/components/home-collections"
+import { HomeSections } from "@/components/site-nav"
+import { ContributionChart } from "@/components/contribution-chart"
 import { PageShell } from "@/components/page-shell"
 import { aboutItems } from "@/lib/home"
 import { siteUrl } from "@/lib/site"
@@ -18,13 +19,13 @@ export default function Home() {
         }}
       />
       <h1 className="sr-only">Sebastian Tan</h1>
-      <HomeCollections>
+      <ContributionChart />
       <div className="about-copy space-y-4">
         {aboutItems.map((item, index) => (
-          <p key={index} className="text-base leading-6 text-muted" dangerouslySetInnerHTML={{ __html: item.html }} />
+          <p key={index} className="text-base leading-6 text-body-text" dangerouslySetInnerHTML={{ __html: item.html }} />
         ))}
       </div>
-      </HomeCollections>
+      <HomeSections />
     </PageShell>
   )
 }

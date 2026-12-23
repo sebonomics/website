@@ -1,79 +1,65 @@
-"use client"
-
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
-import { ArrowUpRight, MousePointer2 } from "lucide-react"
-import { useSectionTitle } from "@/components/section-title"
+import { writingPostHref, writingPosts } from "@/lib/writing"
 import { reading } from "@/lib/reading"
-import { writingPosts } from "@/lib/writing"
+import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { RevealProjects } from "@/components/reveal-projects"
+import { projects } from "@/lib/projects"
 
-// Decorative contribution-style activity, with stable clustered snapshots.
-function activity(column: number, row: number, phase: number) {
-  const seed = (Math.imul(column + 19 + phase * 41, 1597334677) ^ Math.imul(row + 7, 2654435761)) >>> 0
-  const noise = (seed % 1000) / 1000
-  const cluster = (Math.sin(column * .29 + phase * .6) + Math.cos(column * .13 - row * .35 + phase) + 2) / 4
-  const weekend = row > 4 ? .18 : 0
-  const level = noise < .18 + (1 - cluster) * .32 + weekend ? 0 : Math.min(4, 1 + Math.floor((noise * .45 + cluster * .55) * 4))
-  return ["0.02", "0.16", "0.36", "0.62", "0.9"][level]
+export function ProjectList() {
+  return (
+    <ul>
+      <RevealProjects />
+      {projects.map(({ slug, title, date, summary }) => (
+        <li key={slug}>
+          <Link href={`/projects/${slug}`} className="collection-row">
+            <span>
+              <span className="block font-normal text-foreground">{title}</span>
+              <span className="mt-1 block text-[13px] text-muted">{summary}</span>
+            </span>
+            <time dateTime={date} className="text-[13px] tabular-nums text-muted">
+              {date.slice(5)}/{date.slice(2, 4)}
+            </time>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
 }
-const activityColumns = Array.from({ length: 53 }, (_, column) =>
-  Array.from({ length: 7 }, (_, row) => ({
-    initial: activity(column, row, 0),
-    next: activity(column, row, 1),
-    later: activity(column, row, 2),
-    delay: `${(-((column * 1.7 + row * 3.1) % 24)).toFixed(2)}s`,
-    duration: `${24 + (column * 7 + row * 3) % 13}s`,
-  })),
-)
 
-function ExternalRow({ title, detail, href, showArrow = false }: { title: string; detail?: string; href?: string; showArrow?: boolean }) {
-  const content = <><span><span className="block text-foreground">{title}</span>{detail && <span className="mt-1 block text-sm text-muted">{detail}</span>}</span>{(href || showArrow) && <ArrowUpRight className="size-4 shrink-0 text-faint" />}</>
-  return href ? <a href={href} target="_blank" rel="noopener noreferrer" className="collection-row">{content}</a> : <div className="collection-row">{content}</div>
+export function CollectionRow({ title, detail, href }: { title: string; detail: string; href?: string }) {
+  const content = (
+    <span>
+      <span className="block text-foreground">{title}</span>
+      <span className="block text-muted">{detail}</span>
+    </span>
+  )
+  if (!href) return <div className="collection-row">{content}</div>
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="collection-row">
+      {content}
+      <ArrowUpRight aria-hidden="true" className="shrink-0 text-muted" />
+    </a>
+  )
 }
 
-export function HomeCollections({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState<number | null>(null)
-  const { setTitle } = useSectionTitle()
-  const collections = [
-    { title: "Bio", description: "A little about me", content: null },
-    { title: "Reading", description: `${reading.length} essays & ideas`, content: <>{reading.map(item => <ExternalRow key={item.title} title={item.title} detail={[item.author, item.kind].filter(Boolean).join(" · ")} href={item.href} />)}</> },
-    { title: "Writing", description: `${writingPosts.length} ${writingPosts.length === 1 ? "essay" : "essays"} · The Stanford Review`, content: <>{writingPosts.map(post => post.href ? <ExternalRow key={post.slug} title={post.title} detail={`${post.publication} · ${post.date}`} href={post.href} /> : <article key={post.slug} className="space-y-5 text-base leading-7 text-body-text"><h3 className="text-foreground">{post.title}</h3>{post.blocks.map((block, i) => typeof block === "string" ? <p key={i}>{block}</p> : <ul key={i} className="list-disc space-y-2 pl-5">{block.items.map(item => <li key={item}>{item}</li>)}</ul>)}</article>)}</> },
-    { title: "Projects", description: "Things I’m building", content: <>
-      <ExternalRow title="Formenos" detail="L/S equity hedge fund" href="https://formenos.ai/" />
-      <ExternalRow title="Rivendell" detail="Early-stage venture fund" href="https://rivendellfund.com/" />
-      <ExternalRow title="Gradient" detail="Trading card arbitrage scanner" href="https://gradient-tcg.vercel.app/" />
-      <ExternalRow title="Tesseract" detail="Frontier hardware for AI inference" showArrow />
-    </> },
-  ]
-  const title = active === null ? "Sebastian Tan" : collections[active].title
-  useEffect(() => {
-    setTitle(title)
-  }, [title, setTitle])
+export function ReadingList() {
+  return (
+    <>
+      {reading.map(item => (
+        <CollectionRow key={item.title} title={item.title} href={item.href}
+          detail={[item.author, item.kind].filter(Boolean).join(" · ")} />
+      ))}
+    </>
+  )
+}
 
-  return <div className="contribution-chart inline-collections" data-expanded={active !== null}>
-    <div className="wave-navigation" role="img" aria-label="Animated decorative contribution activity">
-      <div className="wave-group decorative-wave flex-1">
-        <span className="wave-bars" aria-hidden="true">{activityColumns.flatMap((column, x) => column.map((cell, y) => <span key={`${x}-${y}`} style={{
-          "--opacity": cell.initial,
-          "--activity-next": cell.next,
-          "--activity-later": cell.later,
-          "--wave-delay": cell.delay,
-          "--activity-duration": cell.duration,
-        } as CSSProperties} />))}</span>
-      </div>
-    </div>
-    {collections.map((item, index) => <section key={item.title} id={`collection-panel-${index}`} hidden={active !== index} aria-label={item.title} className="inline-collection-panel">
-      <div>{item.content}</div>
-    </section>)}
-    {active === null && children}
-    <nav className="section-box-nav graphic-preview" data-graphic="skyline" aria-label="Section navigation">
-      {collections.map((item, index) => { return <button key={item.title} type="button" aria-label={item.title} aria-current={(active ?? 0) === index ? "page" : undefined} onClick={() => setActive(index === 0 || active === index ? null : index)} style={{ "--item": index } as CSSProperties}>
-        <span className="graphic-art" aria-hidden="true">
-          <i style={{ "--bar-shade": (0.22 + index * 0.16).toFixed(2) } as CSSProperties} />
-        </span>
-        <span className="bar-tooltip" aria-hidden="true"><span className="block px-3 py-2 font-medium text-foreground">{item.title}</span><span className="flex items-center justify-between gap-5 border-t border-border px-3 py-2 text-muted">Click to explore<MousePointer2 className="size-3.5" /></span></span>
-      </button> })}
-    </nav>
-
-
-  </div>
+export function WritingList() {
+  return (
+    <>
+      {writingPosts.map(post => (
+        <CollectionRow key={post.slug} title={post.title} href={writingPostHref(post.slug)}
+          detail={[post.publication, post.date].filter(Boolean).join(" · ")} />
+      ))}
+    </>
+  )
 }

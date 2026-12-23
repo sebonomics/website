@@ -26,7 +26,10 @@ export type AboutItem = { html: string }
  */
 export const aboutItems: AboutItem[] = [
   {
-    html: `I currently run a <a class="notion-link" href="https://formenos.ai/" target="_blank" rel="noopener noreferrer">L/S equity hedge fund</a> and also invest in <a class="notion-link" href="https://rivendellfund.com/" target="_blank" rel="noopener noreferrer">early stage companies</a>.`,
+    html: `Hey, I'm Sebastian. I study EE and CS at Stanford. I'm interested in a wide range of things: investing, economics, inference, chips, philosophy, and more.`,
+  },
+  {
+    html: `I currently run a <a class="notion-link" href="https://formenos.ai/" target="_blank" rel="noopener noreferrer">L/S equity hedge fund</a> and also invest in <a class="notion-link" href="https://rivendellfund.com/" target="_blank" rel="noopener noreferrer">early stage companies</a>. I also build a multitude of projects in my free time.`,
   },
   {
     html: `In middle school, I loved building computers. I turned one of them into an Ethereum mine in my basement and almost blew up our house.`,
@@ -100,17 +103,6 @@ export type ExperienceRow = {
  */
 export const experience: ExperienceRow[] = [
   {
-    company: "Formenos",
-    role: "Founder",
-    start: "Aug 2026",
-    end: "Present",
-    highlight: "Outperforming Citadel, Millennium, and Bridgewater YTD",
-    blurb: "AI-native hedge fund.",
-    href: "https://formenos.ai",
-    // formenos.ai serves no favicon yet — keep the old mark until it does
-    domain: "bayesstreet.com",
-  },
-  {
     company: "Andreessen Horowitz",
     role: "Scout",
     start: "Jan 2026",
@@ -121,7 +113,7 @@ export const experience: ExperienceRow[] = [
     domain: "a16z.com",
   },
   {
-    company: "Palantir",
+    company: "Palantir Technologies",
     role: "Intern",
     start: "Aug 2025",
     end: "Nov 2025",
