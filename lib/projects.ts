@@ -114,7 +114,7 @@ export const projects = [
     },
     title: "Gradient",
     date: "2026-12",
-    headline: "What’s the Difference between Two 10s?",
+    headline: "Not All 10s Are Created Equal",
     subtitle: "I built Gradient to find Pokémon cards worth sending from CGC to PSA for a second opinion.",
     summary: "AI pregrading for CGC to PSA card arbitrage",
     listing: {
