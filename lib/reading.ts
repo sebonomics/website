@@ -35,6 +35,11 @@ export const reading: Reading[] = [
     author: "Plato",
     href: "https://www.gutenberg.org/ebooks/1497",
   },
+  {
+    title: "Steve Jobs",
+    author: "Walter Isaacson",
+    href: "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781982176860",
+  },
 ]
 
 export const essays: Reading[] = [
