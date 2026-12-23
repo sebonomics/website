@@ -365,7 +365,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #315cf5; outline-offs
 .contribution-chart .wave-navigation { gap: 3px; margin: 0; }
 .contribution-chart .wave-bars { grid-template-rows: repeat(7, 1fr); gap: 3px; }
 .contribution-chart .wave-bars > span { position: relative; border-radius: 2px; opacity: 1; background: var(--sidebar); border: 1px solid var(--border); overflow: hidden; }
-.contribution-chart .wave-bars > span::after, .contribution-legend i::after { content: ""; position: absolute; inset: 0; background: #315cf5; opacity: var(--opacity); }
+.contribution-chart .wave-bars > span::after, .contribution-legend i::after { content: ""; position: absolute; inset: 0; background: var(--foreground); opacity: var(--opacity); }
 .contribution-chart .wave-group:hover { background: transparent; }
 .contribution-chart .wave-group:hover .wave-bars > span, .contribution-chart .wave-group:focus-visible .wave-bars > span { opacity: 1; }
 .contribution-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 10px; line-height: 16px; }
@@ -452,9 +452,9 @@ a.collection-row:is(:focus-visible, :active),
   animation-delay: var(--wave-delay, 0s);
 }
 @keyframes contribution-drift {
-  0%, 16%, 100% { opacity: var(--opacity); background-color: #315cf5; }
-  32%, 49% { opacity: var(--activity-next); background-color: #3564ef; }
-  66%, 82% { opacity: var(--activity-later); background-color: #315cf5; }
+  0%, 16%, 100% { opacity: var(--opacity); }
+  32%, 49% { opacity: var(--activity-next); }
+  66%, 82% { opacity: var(--activity-later); }
 }
 @media (prefers-reduced-motion: reduce) {
   .contribution-chart .wave-bars > span::after { animation: none; }
@@ -526,7 +526,7 @@ a.collection-row:is(:focus-visible, :active),
 @media (prefers-reduced-motion: reduce) { .bar-tooltip { transition: none; } }
 
 @media (max-width: 639px) {
-  .compact-home { padding-top: 12px; padding-bottom: 64px; }
+  .compact-home { padding-top: 12px; padding-bottom: 24px; }
   .compact-home .inline-collections { margin-top: 4px; margin-bottom: 22px; }
   .inline-collections > .about-copy { margin-top: 22px; }
   .compact-home .about-copy { gap: 12px; }
@@ -602,5 +602,5 @@ html:not(.dark) .wide-home { --foreground: #111; color: var(--foreground); }
   object-fit: contain;
 }
 .project-image[data-project="rivendell"] { background: #181711; padding-block: 2%; }
-.project-image[data-project="formenos"] { background: #eeeae0; }
+.project-image[data-project="formenos"] img,
 .project-image[data-project="gradient"] img { object-fit: cover; }

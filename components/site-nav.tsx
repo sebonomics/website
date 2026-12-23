@@ -69,7 +69,7 @@ export function HomeSections() {
   ]
 
   return (
-    <div className="mt-7 mb-10 space-y-[30px]">
+    <div className="mt-7 space-y-[30px]">
       {sections.filter(section => !section.hidden).map(({ title, content }) => (
         <section id={title.toLowerCase()} key={title} className="scroll-mt-6">
           <h2 className="mb-1 border-b border-border pb-2">{title}</h2>

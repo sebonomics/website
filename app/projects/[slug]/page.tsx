@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { decryptContent, hasAccess, unlock } from "@/lib/tesseract-access"
 import Image from "next/image"
+import styles from "./article.module.css"
 import { notFound } from "next/navigation"
 import { PageShell } from "@/components/page-shell"
 import { projects } from "@/lib/projects"
@@ -47,25 +48,48 @@ export default async function ProjectPost(props: Props) {
   const paragraphs: readonly string[] = project.slug === "tesseract"
     ? JSON.parse(decryptContent(await readFile(join(process.cwd(), "private/article.enc"))).toString())
     : project.paragraphs
-  const { figure } = project
+  const { figure, sections } = project
+  const contents = (
+    <ol>
+      {sections.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
+    </ol>
+  )
   return (
-    <PageShell backHref="/">
-      <article className="mt-4">
-        <header className="mb-5">
-          <h1 className="text-base font-normal">{project.title}</h1>
-          <p className="mt-3 text-base text-body-text">{project.summary}</p>
-        </header>
-        <figure className="mx-auto mb-8 w-[94%]">
-          <div className="project-image" data-project={project.slug}>
-            <Image src={figure.src} width={figure.width} height={figure.height}
-              alt={figure.caption} priority />
+    <PageShell backHref="/" contentClassName={styles.page}>
+      <div className={styles.layout}>
+        <nav aria-label="In This Article" className={styles.sidebar}>
+          <p>In This Article</p>
+          {contents}
+        </nav>
+        <article className={styles.post}>
+          <header>
+            <h1>{project.headline}</h1>
+            <p>{project.subtitle}</p>
+          </header>
+          <figure>
+            <div className="project-image" data-project={project.slug}>
+              <Image src={figure.src} width={figure.width} height={figure.height}
+                alt={figure.caption} priority />
+            </div>
+            <figcaption>{figure.caption}</figcaption>
+          </figure>
+          <details className={styles.contents}>
+            <summary>In This Article</summary>
+            {contents}
+          </details>
+          <div className={styles.prose}>
+            {paragraphs.map((text, index) => {
+              const section = sections.find(item => item.start === index)
+              return (
+                <div key={index}>
+                  {section && <h2 id={section.id}>{section.label}</h2>}
+                  <p>{text}</p>
+                </div>
+              )
+            })}
           </div>
-          <figcaption className="mt-2 text-xs leading-5 text-muted">{figure.caption}</figcaption>
-        </figure>
-        <div className="space-y-5 text-[15px] leading-[1.7]">
-          {paragraphs.map(text => <p key={text}>{text}</p>)}
-        </div>
-      </article>
+        </article>
+      </div>
     </PageShell>
   )
 }

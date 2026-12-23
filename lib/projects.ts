@@ -7,22 +7,30 @@ export const projects = [
     },
     title: "Tesseract",
     date: "2026-09",
+    headline: "Can Flash Memory Run a Neural Network?",
+    subtitle: "Tesseract explores analog inference by doing matrix multiplication inside NAND flash memory.",
     summary: "Analog compute-in-memory for inference on NAND flash",
     listing: {
       compact: "Analog NAND inference accelerator",
       mobile: "Analog in-memory inference on NAND flash",
       full: "Analog compute-in-memory for neural network inference on NAND flash",
     },
+    sections: [
+      { start: 1, id: "memory-arrays", label: "Memory Arrays" },
+      { start: 2, id: "prototype-budget", label: "Prototype Budget" },
+    ],
     paragraphs: [],
   },
   {
     slug: "formenos",
     figure: {
-      src: "/projects/formenos.svg", width: 960, height: 480,
-      caption: "Long and short positions in a hypothetical portfolio.",
+      src: "/projects/formenos-vault.png", width: 1672, height: 941,
+      caption: "Vaulted Sanctum, an architectural study for Formenos.",
     },
     title: "Formenos",
     date: "2026-04",
+    headline: "I Built a Dashboard for My Long/Short Hedge Fund",
+    subtitle: "How I track each position’s contribution to returns alongside the research behind it at Formenos.",
     summary: "Long/short equity hedge fund with 30%+ annual returns",
     listing: {
       compact: "L/S equity fund, 30%+ annual returns",
@@ -30,6 +38,10 @@ export const projects = [
       full: "Long/short equity hedge fund with 30%+ annual returns and position-level P&L",
     },
     url: "https://formenos.ai/",
+    sections: [
+      { start: 1, id: "position-sizing", label: "Position Sizing" },
+      { start: 2, id: "the-dashboard", label: "The Dashboard" },
+    ],
     paragraphs: [
       "I run Formenos, a long/short equity hedge fund. Part of the work is building the software I use to follow the portfolio.",
       "One question behind the dashboard is simple. When a stock moves, how much did it matter to the fund? A big move in a small position can have less impact than a quiet day in a much larger one. And for a short, the direction flips.",
@@ -44,6 +56,8 @@ export const projects = [
     },
     title: "Rivendell",
     date: "2026-11",
+    headline: "Why We Write the First $10,000 Check",
+    subtitle: "At Rivendell, we back founders building AI infrastructure and applications before they raise their first round.",
     summary: "Syndicate fund backing AI infra and apps",
     listing: {
       compact: "Syndicate backing AI infra and apps",
@@ -51,6 +65,11 @@ export const projects = [
       full: "Syndicate fund backing AI infra and apps",
     },
     url: "https://rivendellfund.com/",
+    sections: [
+      { start: 1, id: "ai-infrastructure", label: "AI Infrastructure" },
+      { start: 2, id: "applications", label: "Applications" },
+      { start: 3, id: "early-customers", label: "Early Customers" },
+    ],
     paragraphs: [
       "At Rivendell, we invest in early-stage companies building AI infrastructure and applications. We write a $10,000 first check and introduce founders to other investors who can help close the rest of the round.",
       "On the infrastructure side, I’m interested in what happens after an AI agent finishes a task. Say it takes the agent ten tries to get something right. What should it remember on the eleventh? Memorable turns the record of those attempts into a sequence of steps the agent can reuse.",
@@ -66,12 +85,18 @@ export const projects = [
       caption: "Ember, my eight-GPU mining rig, modeled in Shapr3D.",
     },
     date: "2019-06",
+    headline: "I Built an Ethereum Mine in My Basement",
+    subtitle: "Eight Radeon GPUs, a copy of HiveOS and a middle school project that earned me $50 a day at its peak.",
     summary: "Multi-GPU Ethereum Mining Rig",
     listing: {
       compact: "Multi-GPU Ethereum Rig at 240 MH/s",
       mobile: "Multi-GPU Ethereum Mining Rig at 240 MH/s",
       full: "Multi-GPU Ethereum Mining Rig averaging 240 MH/s on eight Radeon GPUs",
     },
+    sections: [
+      { start: 1, id: "power-and-cooling", label: "Power and Cooling" },
+      { start: 2, id: "mining-with-hiveos", label: "Mining with HiveOS" },
+    ],
     paragraphs: [
       "In middle school, I loved building computers. At some point I decided to see how much Ethereum I could mine in our basement. I ended up with eight graphics cards in one machine, a mix of AMD Radeon RX 570s and RX 580s.",
       "Getting all eight cards running was only half the project. Every card needed power and a steady supply of cool air. Whatever heat the fans pulled off the cards ended up in the basement. In effect, I’d built a space heater that paid me in Ethereum.",
@@ -87,6 +112,8 @@ export const projects = [
     },
     title: "Gradient",
     date: "2026-12",
+    headline: "What’s the Difference between Two 10s?",
+    subtitle: "I built Gradient to find Pokémon cards worth sending from CGC to PSA for a second opinion.",
     summary: "AI pregrading for CGC to PSA card arbitrage",
     listing: {
       compact: "CGC to PSA regrading arbitrage bot",
@@ -94,6 +121,11 @@ export const projects = [
       full: "FastAPI scanner for CGC 10 to PSA 10 spreads net of grading and resale fees",
     },
     url: "https://gradient-tcg.vercel.app/",
+    sections: [
+      { start: 1, id: "finding-price-gaps", label: "Finding Price Gaps" },
+      { start: 2, id: "grading-with-astra", label: "Grading with Astra" },
+      { start: 4, id: "deciding-what-to-bid", label: "Deciding What to Bid" },
+    ],
     paragraphs: [
       "I found a Magikarp XY143 graded 10 by CGC on eBay for $1,009.34. Collectr valued a PSA 10 copy of the same card at $2,312. How much of that gap could I capture by sending it to PSA?",
       "I built Gradient to find Pokémon cards where that gap might be worth paying to have the card regraded. The scanner matches CGC 10 listings on eBay with PSA 10 valuations for the same set, card number and variant.",

@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { SocialLinks } from "@/components/socials"
 import { ThemeToggle } from "@/components/theme-toggle"
 
-export function PageShell({ children, compact = false, backHref }: { children: ReactNode; compact?: boolean; backHref?: string }) {
+export function PageShell({ children, compact = false, backHref, contentClassName }: { children: ReactNode; compact?: boolean; backHref?: string; contentClassName?: string }) {
   return (
     <div id="top" className="atmospheric-page relative isolate min-h-dvh wide-home">
       <header className="pt-8 sm:pt-12">
@@ -21,7 +21,7 @@ export function PageShell({ children, compact = false, backHref }: { children: R
           </div>
         </div>
       </header>
-      <main className={`page-content mx-auto w-full max-w-xl px-6 pb-16 sm:px-4 ${compact ? "compact-home" : "pt-8"}`}>
+      <main className={contentClassName ?? `page-content mx-auto w-full max-w-xl px-6 pb-16 sm:px-4 ${compact ? "compact-home" : "pt-8"}`}>
         {children}
       </main>
     </div>
