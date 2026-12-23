@@ -603,15 +603,4 @@ html:not(.dark) .wide-home { --foreground: #111; color: var(--foreground); }
 }
 .project-image[data-project="rivendell"] { background: #181711; padding-block: 2%; }
 .project-image[data-project="formenos"] { background: #eeeae0; }
-.project-image[data-project="gradient"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4%;
-}
-.project-image[data-project="gradient"] img {
-  height: 88%;
-  width: auto;
-  border-radius: 4% / 2.4%;
-  box-shadow: 0 3px 9px rgb(0 0 0 / 15%);
-  justify-self: end;
-}
-.project-image[data-project="gradient"] img + img { justify-self: start; }
+.project-image[data-project="gradient"] img { object-fit: cover; }

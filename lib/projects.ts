@@ -2,8 +2,8 @@ export const projects = [
   {
     slug: "gradient",
     figure: {
-      src: "/projects/magikarp-front.jpg", back: "/projects/magikarp-back.jpg", width: 1081, height: 1800,
-      caption: "CGC grading scans of Magikarp XY143, Gem Mint 10.",
+      src: "/projects/psa-mark.png", width: 1352, height: 762,
+      caption: "Professional Sports Authenticator (PSA)",
     },
     title: "Gradient",
     date: "2026-12",
@@ -15,7 +15,7 @@ export const projects = [
     },
     url: "https://gradient-tcg.vercel.app/",
     paragraphs: [
-      "The Magikarp above was listed on eBay for $1,009.34. Collectr valued the same card in a PSA 10 at $2,312. The catch was that the 10 on the label came from CGC.",
+      "I found a Magikarp XY143 graded 10 by CGC on eBay for $1,009.34. Collectr valued a PSA 10 copy of the same card at $2,312. How much of that gap could I capture by sending it to PSA?",
       "I built Gradient to find Pokémon cards where that gap might be worth paying to have the card regraded. The scanner matches CGC 10 listings on eBay with PSA 10 valuations for the same set, card number and variant.",
       "The most useful part of a seller’s photo is often the barcode. We use Astra 6.3 to read it from the CGC label and pull up CGC’s high-resolution grading images of the front and back. That gives us a much better look at the card than a photo taken through a reflective plastic case.",
       "Astra estimates centering by comparing the widths of opposite borders. It also checks the edges for whitening, the corners for wear and the surface for visible defects. A tiny white spot on a back corner can be easy to miss in a listing thumbnail.",

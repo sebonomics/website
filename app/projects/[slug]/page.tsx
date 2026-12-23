@@ -55,14 +55,10 @@ export default async function ProjectPost(props: Props) {
           <h1 className="text-base font-normal">{project.title}</h1>
           <p className="mt-3 text-base text-body-text">{project.summary}</p>
         </header>
-        <figure className="mb-8">
+        <figure className="mx-auto mb-8 w-[94%]">
           <div className="project-image" data-project={project.slug}>
             <Image src={figure.src} width={figure.width} height={figure.height}
               alt={figure.caption} priority />
-            {figure.back && (
-              <Image src={figure.back} width={figure.width} height={figure.height}
-                alt="Reverse of Magikarp XY143 in its CGC holder" priority />
-            )}
           </div>
           <figcaption className="mt-2 text-xs leading-5 text-muted">{figure.caption}</figcaption>
         </figure>
