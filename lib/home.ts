@@ -29,9 +29,6 @@ export const aboutItems: AboutItem[] = [
     html: `Hey, I'm Sebastian. I'm interested in investing, economics, inference, chips, philosophy, writing, traveling, and anything outdoors.`,
   },
   {
-    html: `I currently run a <a class="notion-link" href="https://formenos.ai/" target="_blank" rel="noopener noreferrer">L/S equity hedge fund</a> and also invest in <a class="notion-link" href="https://rivendellfund.com/" target="_blank" rel="noopener noreferrer">early stage companies</a>. I also build a multitude of projects in my free time.`,
-  },
-  {
     html: `In middle school, I loved building computers. I turned one of them into an Ethereum mine in my basement and almost blew up our house.`,
   },
   {
