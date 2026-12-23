@@ -1,12 +1,10 @@
-import type { ReactNode } from "react"
 import { fellowships } from "@/lib/fellowships"
 import { experience } from "@/lib/home"
 import { ChevronDown } from "lucide-react"
 import { CollectionRow, ProjectList, ReadingList, WritingList } from "@/components/home-collections"
 
-export function HomeSections({ bio }: { bio: ReactNode }) {
+export function HomeSections() {
   const sections = [
-    { title: "About", id: "bio", content: bio },
     { title: "Projects", content: <ProjectList /> },
     {
       title: "Fellowships",
@@ -36,8 +34,8 @@ export function HomeSections({ bio }: { bio: ReactNode }) {
 
   return (
     <div className="mt-8 mb-10">
-      {sections.map(({ title, content, id }) => (
-        <details id={id ?? title.toLowerCase()} key={title} className="group border-t border-border last:border-b">
+      {sections.map(({ title, content }) => (
+        <details id={title.toLowerCase()} key={title} className="group border-t border-border last:border-b">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-normal hover:text-muted [&::-webkit-details-marker]:hidden">
             {title}
             <ChevronDown aria-hidden="true" className="size-4 text-muted group-open:rotate-180 motion-safe:transition-transform" />

@@ -312,7 +312,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #315cf5; outline-offs
 /* Compact rhythm shared by the biography, collections, and footer. */
 .compact-home { padding-top: 16px; padding-bottom: 28px; }
 .compact-home .about-copy { display: grid; gap: 12px; }
-.compact-home .about-copy > p { margin: 0; font-size: 15px; line-height: 23px; letter-spacing: -.12px; }
+.compact-home .about-copy > p { margin: 0; }
 .compact-home .collection-trigger { font-size: 15px; line-height: 22px; }
 .compact-home .collection-trigger > span > span:last-child { margin-top: 2px; font-size: 14px; line-height: 21px; }
 .compact-home .home-sections { gap: 20px; }
@@ -321,7 +321,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #315cf5; outline-offs
 .writing-link p { font-size: 13px; line-height: 20px; margin-top: 2px; }
 .compact-home footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
 .compact-home footer a { font-size: 13px; }
-@media (max-width: 480px) { .compact-home .home-sections { gap: 18px; } .compact-home .about-copy > p { letter-spacing: 0; } }
+@media (max-width: 480px) { .compact-home .home-sections { gap: 18px; } }
 
 /* Quiet card surfaces for collection shortcuts and writing. */
 .compact-home .section-cards { gap: 12px; }
@@ -421,7 +421,6 @@ a.collection-row:is(:focus-visible, :active),
   .atmospheric-page > header { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
   .compact-home { padding-top: 14px; padding-bottom: 24px; }
   .compact-home .about-copy { gap: 10px; }
-  .compact-home .about-copy > p { line-height: 22px; }
   .compact-home .contribution-chart { margin-top: 24px; }
   .compact-home footer { margin-top: 22px; padding-bottom: 0; }
   .compact-home footer > div { column-gap: 18px; row-gap: 10px; }
@@ -549,7 +548,6 @@ a.collection-row:is(:focus-visible, :active),
 /* Fluid typography follows the available reading width. */
 .wide-home { --home-text-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem); }
 .wide-home > header > div > [aria-live] { font-size: clamp(0.9375rem, 0.8625rem + 0.25vw, 1.0625rem); }
-.wide-home .compact-home .about-copy > p,
 .wide-home .collection-row,
 .wide-home .inline-collection-panel article { font-size: var(--home-text-size); line-height: 1.6; }
 .wide-home .collection-row > span > span:last-child { font-size: clamp(0.75rem, 0.7rem + 0.167vw, 0.8333rem); line-height: 1.5; }

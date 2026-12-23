@@ -17,27 +17,7 @@ export const bioHoverNotes = {
   southBeachOffice: "88 King St, San Francisco.",
 }
 
-export type AboutItem = { html: string }
-
-/**
- * The About section, one entry per paragraph. `html` is rendered as-is — use
- * <a class="notion-link"> and <span class="hl"> the same way the rest of the
- * page does.
- */
-export const aboutItems: AboutItem[] = [
-  {
-    html: `Hey, I'm Sebastian. I'm interested in investing, inference, chips, philosophy, and more. I love the outdoors, house music, and spending time with amazing people I'm lucky to call friends.`,
-  },
-  {
-    html: `In middle school, I loved building computers. I turned one of them into an Ethereum mine in my basement and almost blew up our house.`,
-  },
-  {
-    html: `In high school, I built an employment algorithm for people with criminal records and competed internationally for the United States in economics.`,
-  },
-  {
-    html: `After high school, I took a gap year from Stanford to work at Palantir in New York. I originally grew up in Pittsburgh and I live in San Francisco today.`,
-  },
-]
+export const intro = "Hey, I'm Sebastian. I'm interested in investing, inference, chips, philosophy, and more. I love the outdoors, house music, and spending time with amazing people I'm lucky to call friends."
 
 export const nowPlaying = {
   artist: "Drake",
