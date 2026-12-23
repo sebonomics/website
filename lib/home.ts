@@ -53,6 +53,7 @@ export const dockApps: DockApp[] = [
 ]
 
 export type ExperienceRow = {
+  hidden?: boolean
   company: string
   role: string
   start: string
@@ -85,6 +86,7 @@ export const experience: ExperienceRow[] = [
   },
   {
     company: "Willow Voice",
+    hidden: true,
     role: "Platform engineering and SQL analytics in Basedash",
     start: "",
     end: "",
@@ -93,6 +95,7 @@ export const experience: ExperienceRow[] = [
   },
   {
     company: "Code Four",
+    hidden: true,
     role: "Built outreach tools for police departments",
     start: "Jun 2025",
     end: "Aug 2025",
