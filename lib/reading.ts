@@ -27,7 +27,7 @@ export type Reading = {
 export const reading: Reading[] = [
   {
     title: "Zero to One",
-    author: "Peter Thiel with Blake Masters",
+    author: "Peter Thiel",
     href: "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/",
   },
   {

@@ -26,7 +26,7 @@ export type AboutItem = { html: string }
  */
 export const aboutItems: AboutItem[] = [
   {
-    html: `Hey, I'm Sebastian. I study EE and CS at Stanford. I'm interested in a wide range of things: investing, economics, inference, chips, philosophy, and more.`,
+    html: `Hey, I'm Sebastian. I'm interested in a wide range of things: investing, economics, inference, chips, philosophy, writing, and more.`,
   },
   {
     html: `I currently run a <a class="notion-link" href="https://formenos.ai/" target="_blank" rel="noopener noreferrer">L/S equity hedge fund</a> and also invest in <a class="notion-link" href="https://rivendellfund.com/" target="_blank" rel="noopener noreferrer">early stage companies</a>. I also build a multitude of projects in my free time.`,
@@ -119,7 +119,7 @@ export const experience: ExperienceRow[] = [
   },
   {
     company: "Code Four",
-    role: "Built outreach tools for thousands of police departments",
+    role: "Built outreach tools for police departments",
     start: "Jun 2025",
     end: "Aug 2025",
     location: "Pennsylvania, United States",
