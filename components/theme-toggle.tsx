@@ -6,12 +6,10 @@ import { Moon, Sun } from "lucide-react"
 import { applyTheme } from "@/lib/theme"
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [dark, setDark] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const [dark, setDark] = useState(true)
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"))
-    setMounted(true)
   }, [])
 
   const toggle = () => {
@@ -20,7 +18,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     applyTheme(next)
   }
 
-  const Icon = mounted && dark ? Moon : Sun
+  const Icon = dark ? Moon : Sun
 
   return (
     <button

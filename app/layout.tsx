@@ -55,8 +55,10 @@ export const metadata: Metadata = {
 const themeScript = `
 (function () {
   try {
-    // light by default; preserve an explicit dark-mode preference
-    var dark = localStorage.getItem("theme") === "dark";
+    var dark = true;
+    try {
+      dark = localStorage.getItem("theme") !== "light";
+    } catch {}
     document.documentElement.classList.toggle("dark", dark);
     // owns the theme-color meta: created here in <head> so iOS Safari has the
     // right colour for the status bar / notch area before it paints. Kept in
@@ -77,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
