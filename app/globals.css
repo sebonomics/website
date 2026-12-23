@@ -574,3 +574,13 @@ html:not(.dark) .wide-home { --foreground: #111; color: var(--foreground); }
   line-height: 1.52;
   color: var(--secondary-text);
 }
+
+.compact-home .collection-row { position: relative; }
+.compact-home .collection-row + .collection-row::before,
+.compact-home li + li > .collection-row::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--gutter, 0px);
+  top: 0;
+  border-top: 1px solid var(--border);
+}
