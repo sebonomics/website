@@ -7,16 +7,14 @@ import { projects } from "@/lib/projects"
 export function ProjectList() {
   return (
     <ul>
-      {projects.map(({ slug, title, date, summary }) => (
+      {projects.map(({ slug, title, summary }) => (
         <li key={slug}>
           <Link href={`/projects/${slug}`} className="collection-row">
             <span>
               <span className="block text-foreground">{title}</span>
               <span className="block text-muted">{summary}</span>
             </span>
-            <time dateTime={date} className="text-[13px] tabular-nums text-muted">
-              {date.slice(5)}/{date.slice(2, 4)}
-            </time>
+            <ArrowUpRight aria-hidden="true" className="shrink-0 text-muted" />
           </Link>
         </li>
       ))}
