@@ -16,7 +16,7 @@ export const fellowships = [
   },
   {
     name: "Comma Capital Fellow",
-    description: "Early-stage network for student founders",
+    description: "Mentorship from VCs and OpenAI technical staff",
     href: "https://comma.vc/",
   },
   {
