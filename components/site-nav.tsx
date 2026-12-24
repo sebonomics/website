@@ -77,6 +77,7 @@ export function LibrarySections() {
       }],
     },
     { title: "Books", items: books },
+    { title: "Papers", items: reading.filter(item => item.kind === "Paper") },
     { title: "Essays", items: reading.filter(item => item.kind === "Essay") },
     { title: "Threads", items: reading.filter(item => item.kind === "Thread") },
   ]

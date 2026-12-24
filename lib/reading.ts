@@ -14,7 +14,7 @@ export type Reading = {
 }
 
 /**
- * Essays and threads worth revisiting. Add rows here and they show up on /reading.
+ * Papers, essays, and threads worth revisiting. Add rows here and they show up on /reading.
  *
  * Example:
  * {
@@ -26,6 +26,20 @@ export type Reading = {
  * },
  */
 export const reading: Reading[] = [
+  {
+    title: "Attention Is All You Need",
+    author: "Ashish Vaswani et al.",
+    kind: "Paper",
+    source: "arXiv",
+    href: "https://arxiv.org/abs/1706.03762",
+  },
+  {
+    title: "Language Models are Few-Shot Learners",
+    author: "Tom B. Brown et al.",
+    kind: "Paper",
+    source: "arXiv",
+    href: "https://arxiv.org/abs/2005.14165",
+  },
   {
     title: "How to Earn a Billion Dollars",
     author: "Paul Graham",
