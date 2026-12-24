@@ -79,6 +79,11 @@ export function LibrarySections() {
         author: "PEXT",
         source: "YouTube",
         href: "https://www.youtube.com/watch?v=WUbUN9aAkps",
+      }, {
+        title: "LLM Quantization in 13 Minutes",
+        author: "KodeKloud",
+        source: "YouTube",
+        href: "https://www.youtube.com/watch?v=eUtAHmEC9zo",
       }],
     },
     { title: "Books", items: books },
