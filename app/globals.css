@@ -591,41 +591,6 @@ html:not(.dark) .wide-home { --foreground: #111; color: var(--foreground); }
   .header-actions .social-header { width: auto; }
 }
 
-/* Keep the homepage in reading order, with aligned descriptions on desktop. */
-@media (min-width: 960px) {
-  .wide-home:has(> .compact-home) > header > div,
-  .wide-home > .compact-home { max-width: 976px; }
-  .wide-home:has(> .compact-home) .site-identity {
-    font-size: 22px;
-    letter-spacing: -.035em;
-    line-height: 1.25;
-    font-weight: 500;
-  }
-  .compact-home .contribution-chart { margin-block: 8px 24px; opacity: .62; }
-  .compact-home > p { font-size: 16px; line-height: 1.65; text-wrap: balance; }
-  .compact-home .home-index { margin-top: 40px; }
-  .home-index section:not(:last-child) { margin-bottom: 32px; }
-  .home-index h2 {
-    margin: 0;
-    padding-bottom: 10px;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -.02em;
-    color: var(--foreground);
-  }
-  .home-index .collection-row { padding-block: 12px; }
-  .home-index .collection-row::before { opacity: .8; }
-  .home-index .collection-row > svg { width: 13px; height: 13px; opacity: .6; }
-  .home-index .collection-row > span {
-    display: grid;
-    grid-template-columns: min(326px, 36%) minmax(0, 1fr);
-    align-items: baseline;
-    gap: 24px;
-    flex: 1;
-  }
-  .home-index .collection-row > span > span:last-child { font-size: 14px; margin-top: 0; }
-}
-
 /* All project images use the original Ember frame. */
 .project-image {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);

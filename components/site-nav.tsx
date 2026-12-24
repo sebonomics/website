@@ -91,7 +91,7 @@ export function LibrarySections() {
 
 function Sections({ sections }: { sections: { title: string; content: ReactNode }[] }) {
   return (
-    <div className="home-index mt-7 space-y-[30px]">
+    <div className="mt-7 space-y-[30px]">
       {sections.map(({ title, content }) => (
         <section id={title.toLowerCase()} key={title} className="scroll-mt-6">
           <h2 className="mb-1 border-b border-border pb-2">{title}</h2>
