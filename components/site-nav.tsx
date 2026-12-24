@@ -74,6 +74,11 @@ export function LibrarySections() {
         author: "Andrej Karpathy",
         source: "YouTube",
         href: "https://www.youtube.com/watch?v=kCc8FmEb1nY&list=PLDbgk_jPPZaDvtbw9USUw91AV85y0xX2S",
+      }, {
+        title: "MiniMax MFlashKV for GPU Memory",
+        author: "PEXT",
+        source: "YouTube",
+        href: "https://www.youtube.com/watch?v=WUbUN9aAkps",
       }],
     },
     { title: "Books", items: books },
