@@ -1,7 +1,9 @@
+import type { ReactNode } from "react"
 import { investments } from "@/lib/investments"
 import { fellowships } from "@/lib/fellowships"
 import { experience } from "@/lib/home"
-import { CollectionRow, ProjectList, ReadingList, WritingList } from "@/components/home-collections"
+import { books, reading, type Reading } from "@/lib/reading"
+import { CollectionRow, ProjectList, WritingList } from "@/components/home-collections"
 
 const press = [
   {
@@ -53,24 +55,44 @@ export function HomeSections() {
           </>} />
       )),
     },
-    { title: "Reading", content: <ReadingList /> },
-    {
-      title: "Watching",
-      hidden: true,
-      content: (
-        <CollectionRow
-          title="LLM Pre-Training in 35 Minutes"
-          detail="Zachary Huang · YouTube"
-          href="https://www.youtube.com/watch?v=qLEBXkHb_w4&t=326s"
-        />
-      ),
-    },
     { title: "Writing", content: <WritingList /> },
   ]
+  return <Sections sections={sections} />
+}
 
+export function LibrarySections() {
+  const groups: { title: string; items: Reading[] }[] = [
+    {
+      title: "Videos",
+      items: [{
+        title: "LLM Pre-Training in 35 Minutes",
+        author: "Zachary Huang",
+        source: "YouTube",
+        href: "https://www.youtube.com/watch?v=qLEBXkHb_w4&t=326s",
+      }, {
+        title: "Let’s Build GPT from Scratch",
+        author: "Andrej Karpathy",
+        source: "YouTube",
+        href: "https://www.youtube.com/watch?v=kCc8FmEb1nY&list=PLDbgk_jPPZaDvtbw9USUw91AV85y0xX2S",
+      }],
+    },
+    { title: "Books", items: books },
+    { title: "Essays", items: reading.filter(item => item.kind === "Essay") },
+    { title: "Threads", items: reading.filter(item => item.kind === "Thread") },
+  ]
+  return <Sections sections={groups.map(({ title, items }) => ({
+    title,
+    content: items.map(item => (
+      <CollectionRow key={item.title} title={item.title} href={item.href}
+        detail={[item.author, item.source].filter(Boolean).join(" · ")} />
+    )),
+  }))} />
+}
+
+function Sections({ sections }: { sections: { title: string; content: ReactNode }[] }) {
   return (
-    <div className="mt-7 space-y-[30px]">
-      {sections.filter(section => !section.hidden).map(({ title, content }) => (
+    <div className="home-index mt-7 space-y-[30px]">
+      {sections.map(({ title, content }) => (
         <section id={title.toLowerCase()} key={title} className="scroll-mt-6">
           <h2 className="mb-1 border-b border-border pb-2">{title}</h2>
           {content}
