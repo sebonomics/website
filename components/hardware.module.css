@@ -1,0 +1,42 @@
+.hardware { display: none; }
+
+@media (min-width: 960px) {
+  .hardware {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    --side: calc(50vw - 308px);
+    --scale: min(var(--side), 46vh);
+  }
+
+  .hardware::before,
+  .hardware::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: var(--side);
+    background-repeat: no-repeat;
+  }
+
+  .hardware::before {
+    left: 0;
+    background-image: url("/hardware-left.webp"), url("/hardware-card.webp");
+    background-size: var(--scale) auto, calc(var(--scale) * 1.65) auto;
+    background-position: left top, left calc(var(--scale) * -.69) bottom calc(var(--scale) * -.32);
+  }
+
+  .hardware::after {
+    right: 0;
+    background-image: url("/hardware-right.webp"), url("/tray-detail.png");
+    background-position: right top, right bottom;
+    background-size: calc(var(--scale) * .92) auto, var(--scale) auto;
+  }
+
+  :global(html:not(.dark)) .hardware::after {
+    background-image: url("/hardware-right.webp"), url("/hardware-tray.webp");
+    background-position: right top, right calc(var(--scale) * -.8) bottom calc(var(--scale) * -.24);
+    background-size: calc(var(--scale) * .92) auto, calc(var(--scale) * 1.75) auto;
+  }
+}

@@ -1,4 +1,4 @@
-import { AsciiChip } from "@/components/ascii-chip"
+import styles from "./hardware.module.css"
 import { House, Library } from "lucide-react"
 import { ContributionChart } from "@/components/contribution-chart"
 import { intro } from "@/lib/home"
@@ -13,7 +13,7 @@ export function PageShell({ children, profile, backHref, contentClassName }: { c
   const label = inLibrary ? "Home" : "Library"
   return (
     <div id="top" className="atmospheric-page relative isolate min-h-dvh wide-home">
-      {profile && <AsciiChip />}
+      {profile && <div aria-hidden="true" className={styles.hardware} />}
       <header className="pt-8 sm:pt-12">
         <div className="mx-auto w-full max-w-xl px-6 sm:px-4">
           <div className="flex items-center justify-between gap-2">
