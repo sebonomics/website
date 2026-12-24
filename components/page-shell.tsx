@@ -1,3 +1,4 @@
+import { AsciiChip } from "@/components/ascii-chip"
 import { House, Library } from "lucide-react"
 import { ContributionChart } from "@/components/contribution-chart"
 import { intro } from "@/lib/home"
@@ -12,6 +13,7 @@ export function PageShell({ children, profile, backHref, contentClassName }: { c
   const label = inLibrary ? "Home" : "Library"
   return (
     <div id="top" className="atmospheric-page relative isolate min-h-dvh wide-home">
+      {profile && <AsciiChip />}
       <header className="pt-8 sm:pt-12">
         <div className="mx-auto w-full max-w-xl px-6 sm:px-4">
           <div className="flex items-center justify-between gap-2">
