@@ -8,6 +8,7 @@
     pointer-events: none;
     overflow: hidden;
     --side: calc(50vw - 308px);
+    /* Align the visible edges after accounting for transparent image margins. */
     --scale: min(var(--side), 46vh);
   }
 
@@ -23,20 +24,15 @@
   .hardware::before {
     left: 0;
     background-image: url("/hardware-left.webp"), url("/hardware-card.webp");
-    background-size: var(--scale) auto, calc(var(--scale) * 1.65) auto;
-    background-position: left top, left calc(var(--scale) * -.69) bottom calc(var(--scale) * -.32);
+    background-size: calc(var(--scale) * .96) auto, calc(var(--scale) * 1.29) auto;
+    background-position: left top, left calc(var(--scale) * -.37) bottom calc(var(--scale) * -.49);
   }
 
   .hardware::after {
     right: 0;
-    background-image: url("/hardware-right.webp"), url("/tray-detail.png");
-    background-position: right top, right bottom;
-    background-size: calc(var(--scale) * .92) auto, var(--scale) auto;
+    background-image: url("/hardware-right.webp"), url("/hardware-tray.webp");
+    background-position: right top, right bottom clamp(-32px, -3.5vh, -18px);
+    background-size: calc(var(--scale) * .98) auto, calc(var(--scale) * .947) auto;
   }
 
-  :global(html:not(.dark)) .hardware::after {
-    background-image: url("/hardware-right.webp"), url("/hardware-tray.webp");
-    background-position: right top, right calc(var(--scale) * -.8) bottom calc(var(--scale) * -.24);
-    background-size: calc(var(--scale) * .92) auto, calc(var(--scale) * 1.75) auto;
-  }
 }
