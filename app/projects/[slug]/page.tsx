@@ -62,14 +62,15 @@ export default async function ProjectPost(props: Props) {
     </ol>
   )
   return (
-    <PageShell backHref="/" contentClassName={styles.page}>
+    <PageShell backHref="/" headerClassName={styles.header} contentClassName={styles.page}>
       <div className={styles.layout}>
         <nav aria-label="In This Article" className={styles.sidebar}>
-          <p>In This Article{projectDate}</p>
+          <p>In This Article</p>
           {contents}
         </nav>
         <article className={styles.post}>
           <header>
+            {projectDate}
             <h1>{project.headline}</h1>
             <p>{project.subtitle}</p>
           </header>

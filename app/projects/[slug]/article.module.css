@@ -38,14 +38,56 @@
   letter-spacing: -.02em;
   color: var(--foreground);
 }
-.sidebar { display: none; }
+.sidebar, .post header .date { display: none; }
+
 @media (min-width: 960px) {
-  .page { max-width: 960px; padding-top: 44px; }
-  .layout { display: grid; grid-template-columns: 218px 640px; gap: 28px; align-items: start; }
-  .sidebar { display: block; position: sticky; top: 48px; font-size: 13px; padding-left: 10px; }
-  .sidebar p { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; margin-bottom: 12px; }
+  .header, .page {
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .header { padding-top: clamp(48px, 8vh, 72px); }
+  :global(.wide-home) > .header > div {
+    max-width: none;
+    padding-inline: 0;
+    padding-block: 6px;
+  }
+  .header a { color: var(--label-text); }
+  .header a:hover { color: var(--foreground); }
+  .page { padding-top: 44px; }
+  .layout {
+    display: grid;
+    grid-template-columns: 246px minmax(0, 640px);
+    gap: 26px;
+    align-items: start;
+  }
+  .sidebar {
+    display: block;
+    position: sticky;
+    top: 48px;
+    font-size: 12.5px;
+    color: var(--label-text);
+  }
+  .sidebar p { padding-left: 10px; font-size: 12.5px; margin-bottom: 10px; }
+  .sidebar ol { gap: 0; color: inherit; }
+  .sidebar a {
+    display: block;
+    padding: 5px 0 5px 10px;
+    border-left: 1px solid var(--border);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .sidebar a:is(:hover, :focus-visible) {
+    color: var(--foreground);
+    border-color: currentColor;
+    text-decoration: none;
+  }
   .contents { display: none; }
+  .post header .date { display: block; font-size: 13px; margin-bottom: 16px; }
+  .post header p { text-wrap: balance; }
   .post figure { margin-bottom: 32px; }
+  .prose > div + div { margin-top: 16px; }
+  .prose p { text-wrap: pretty; }
 }
 
 @media (max-width: 600px) {

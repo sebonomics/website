@@ -7,14 +7,14 @@ import type { ReactNode } from "react"
 import { SocialLinks } from "@/components/socials"
 import { ThemeToggle } from "@/components/theme-toggle"
 
-export function PageShell({ children, profile, backHref, contentClassName }: { children: ReactNode; profile?: "home" | "library"; backHref?: string; contentClassName?: string }) {
+export function PageShell({ children, profile, backHref, headerClassName, contentClassName }: { children: ReactNode; profile?: "home" | "library"; backHref?: string; headerClassName?: string; contentClassName?: string }) {
   const inLibrary = profile === "library"
   const Icon = inLibrary ? House : Library
   const label = inLibrary ? "Home" : "Library"
   return (
     <div id="top" className="atmospheric-page relative isolate min-h-dvh wide-home">
       {profile && <div aria-hidden="true" className={styles.hardware} />}
-      <header className="pt-8 sm:pt-12">
+      <header className={`pt-8 sm:pt-12 ${headerClassName ?? ""}`}>
         <div className="mx-auto w-full max-w-xl px-6 sm:px-4">
           <div className="flex items-center justify-between gap-2">
             {backHref ? (
